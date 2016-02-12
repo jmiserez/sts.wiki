@@ -161,3 +161,14 @@ Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in 
     $ cd sts
     $ git submodule update --init --recursive
     $ ./tools/install_hassel_python.sh
+
+
+
+## Reproducing Paper Results
+
+(AH still need more writing)
+
+In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them.
+
+* run ``cd scripts; ./run_paper_results.sh``
+* Show the table.
