@@ -157,7 +157,7 @@ Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in 
 
 ## Manually Installing SDNRacer.
 
-$ git clone git://github.com/jmiserez/sts.git
-$ cd sts
-$ git submodule update --init --recursive
-$ ./tools/install_hassel_python.sh
+    $ git clone git://github.com/jmiserez/sts.git
+    $ cd sts
+    $ git submodule update --init --recursive
+    $ ./tools/install_hassel_python.sh
