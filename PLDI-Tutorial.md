@@ -13,7 +13,7 @@ First, locating the trace:
 We'll assume the traces is saved in the folder: `~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/`. The trace folder should contain a file called `hb.json`. This file captures the events in the traces and the HB relations among them.
 
 
-Invoking SDNRacer:
+### Invoking SDNRacer:
 
 We will invoked SDNRacer with it's default arguments,
 for more detailed documentation about SDNRacer parameters `` ./sts/happensbefore/hb_graph.py -h``.
