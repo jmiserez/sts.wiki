@@ -166,9 +166,11 @@ Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in 
 
 ## Reproducing Paper Results
 
-(AH still need more writing)
-
 In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them.
 
-* run ``cd scripts; ./run_paper_results.sh``
-* Show the table.
+In the traces directory run ``./run_paper_results.sh`` to invoke all these scripts.
+The scripts will do the following:
+* Load the names of traces used in our expirements from ``scripts/traces.sh``
+* For each trace invoke SDNRacer with all the possible time delta values for the time HB relations, 0..10, and no time filter.
+* Then it will collect the results from all the runs and produce the results in Table 2 in the paper. These results are saved in ``data/races_table.csv``.
+* Plot the figures in the paper, saved in ``figures/*.pdf`` 
