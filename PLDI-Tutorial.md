@@ -127,6 +127,8 @@ For ease of analysis, SDNRacer extracts the important information from the graph
 
 
 ## How SDNRacer Works
+In this section briefly link the important aspects of the paper to our implementation.
+
 
 ### How is the HB model is loaded
 Each line in ``hb.json`` ccontains an event captured while running STS.
@@ -146,6 +148,11 @@ This functionality is implemented in ``./sts/happensbefore/hb_race_detector.py``
 by the ``RaceDetector`` to check if two events commute or not. See Section 5 in the paper for the commutativity specifications.
 
 
+### Extracting Packet Traces
+In order to check packet coherence property, SDNRacer need to extract the packet traces out of the entire network trace. This is defined in Section 6.3 in the paper and implemented in ``def extract_traces(self, g)``.
+
+### Checking Packet Coherence
+Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in ``hb_graph.py``.
 
 
 ## Manually Installing SDNRacer.
@@ -154,5 +161,3 @@ $ git clone git://github.com/jmiserez/sts.git
 $ cd sts
 $ git submodule update --init --recursive
 $ ./tools/install_hassel_python.sh
-
-
