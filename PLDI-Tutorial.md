@@ -1,5 +1,15 @@
 # SDNRacer
 
+In only few years, Software-Defined Networking (SDN) has managed to impose itself as the new way to design and operate computer networks. While the premises of SDN are simple, realizing this vision relies on the ability of developers to build highly sophisticated and reliable SDN control software operating on top of a network: a highly asynchronous and distributed environment. Building such highly asynchronous programs is known to be a very difficult problem due to inadvertently introducing harmful errors. In particular, concurrency violations are an important source of bugs in SDNs, often leading to policy or invariant violations such as blackholes, forwarding loops or non-deterministic forwarding.
+
+We present SDNRacer, the first comprehensive dynamic and controller-agnostic concurrency analyzer for production-grade SDNs aimed to discover concurrency violation that are notoriously difficult to avoid, detect and debug. SDNRacer checks for a variety of errors including: (high-level) data races, per-packet consistency, and update consistency. In this tutorial we provide an overview of concurrency errors that can arise in SDNs and how to use the SDNRacer tool to detect them. The tutorial is organized as follows:
+
+* SDN concurrency overview
+* Step-by-step guide to running SDNRacer
+* How SDNRacer works
+* SDNRacer implementation details
+
+Further, we provide all the necessary information required to replicate the results and experiments that analyze 5 different SDN applications as presented in El-Hassany et al. []
 
 ## Running SDN Racer:
 
@@ -215,4 +225,3 @@ The main results, reported in Table 2 in the paper, are saved to ``data/total_ta
 | <sup> LoadBalancer   <sup/> | <sup> Single4  <sup/> | <sup> Floodlight    <sup/> | <sup> 3889   <sup/> | <sup> 822    <sup/> | <sup> 476   <sup/> | <sup> 703864  <sup/> | <sup> 685158  <sup/> | <sup> 16492 <sup/> | <sup> 0       <sup/> | <sup> 2214 (0.31%) <sup/> | <sup> 449      <sup/> | <sup> 79          <sup/> | <sup> 77   <sup/> | <sup> 22          <sup/> | <sup> 0       <sup/> | <sup> 22         <sup/> | <sup> 0      |
 | <sup> LoadBalancer   <sup/> | <sup> Linear4  <sup/> | <sup> Floodlight    <sup/> | <sup> 5474   <sup/> | <sup> 1036   <sup/> | <sup> 735   <sup/> | <sup> 319121  <sup/> | <sup> 314091  <sup/> | <sup> 4303  <sup/> | <sup> 0       <sup/> | <sup> 727 (0.23%)  <sup/> | <sup> 450      <sup/> | <sup> 53          <sup/> | <sup> 89   <sup/> | <sup> 43          <sup/> | <sup> 0       <sup/> | <sup> 1          <sup/> | <sup> 42     |
 | <sup> LoadBalancer   <sup/> | <sup> BinTree  <sup/> | <sup> Floodlight    <sup/> | <sup> 24612  <sup/> | <sup> 6213   <sup/> | <sup> 2163  <sup/> | <sup> 4705379 <sup/> | <sup> 4642118 <sup/> | <sup> 62031 <sup/> | <sup> 0       <sup/> | <sup> 1230 (0.03%) <sup/> | <sup> 1419     <sup/> | <sup> 183         <sup/> | <sup> 226  <sup/> | <sup> 101         <sup/> | <sup> 0       <sup/> | <sup> 4          <sup/> | <sup> 97     |
-
