@@ -13,16 +13,19 @@ Further, we provide all the necessary information required to replicate the resu
 
 ## Running SDN Racer:
 
-In this section will walk through the process of using SDNRacer to analyze a trace produced by the modified version of STS.
+In this section will walk through the process of using SDNRacer to analyze a trace produced by the modified version of STS. We start with a brief overview of the application we used to demonstrate SDNRacer capabilities, and then we show how to run SDNRacer to analyze the trace produced by this application, and we give an overview of the output produced by SDNRacer. Finally, we show how the controller developer will use this analysis to fix consistency related bugs.
 
-We will pick the POX EEL forwarding application,
+
+We picked the POX EEL forwarding application,
 `trace_pox_eel_l2_multi-MeshTopology2-steps200` ,  as our showcase example. This particular trace is shown in Table 2 in the paper under "Forwarding -> Linear -> POX EEL".  The same procedure can be used to analyze any other network trace.
 
 
-First, locating the trace:
-We'll assume the traces is saved in the folder: `~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/`. The trace folder should contain a file called `hb.json`. This file captures the events in the traces and the HB relations among them.
+### Brief Overview of the Forwarding Application
+The Forwarding application is essentially an optimized learning switch application. The Forwarding application does two primary jobs (i) proactively learn the topology of the network and (ii) reactively install forwarding rules for hosts trying to communicate over the network.
 
+POX is shipped with an implementation of the Forwarding application, called ``l2_multi``. This application takes advantage of the OpenFlow discovery module; which discovers the topology of the network using Link Layer Discovery Protocol (LLDP). The Discovery module injects LLDP packets regularly in the data-plane to discover the topology of the network -- the topology is represented as a graph in the controller. However, LLDP is designed to discover switches and links between them, but not end hosts connected the network. The Forwarding application only learns about end hosts when the host first sends a packet to the network. Then ``l2_multi`` records the location of the host, location is the switch and switch port, in the graph. If an end host is trying to communicate to a host that has not been discovered yet, ``l2_multi`` will flood the network until it is found. If the controller already learned the location of the packet destination, it installs the entire forwarding path for the packet before sending it back to the original switch. When the network changes, for instance, a new link is discovered, the forwarding application will delete all the previously installed rules and recomputes the network paths.
 
+For this example, we will run the Forwarding application on top of a simple network topology with two switches and two hosts. This particular traces is located at ``traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/``. The trace folder should contain a file called ``hb.json``. This file captures the events in the traces and the HB relations among them.
 ### Invoking SDNRacer:
 
 We will invoked SDNRacer with it's default arguments,
@@ -121,8 +124,7 @@ The output of this comnmand is as follows:
       per_packet_inconsistent_time: 0.000959873199463 s
       find_inconsistent_update_time: 4.91142272949e-05 s
       
-
-## Analyzing SDNRacer output
+## Overview of SDNRacer output
 As we can observe from the output, this trace has 306 events, of which 50 contain read operations and 20 contains write operations. By just using the HB model described in Section 4 in the paper, SDNRacer reports 405 races. By applying commute filter, SDNRacer filters 235 out of the 405 races.
 
 The time-based HB relation, filters 159 races. After applying all the filters, SDNRacer report 7 races the developer. SDNRacer saves the races at ``just_races.dot``.
@@ -134,6 +136,15 @@ For ease of analysis, SDNRacer extracts the important information from the graph
 * Each packet trace, as defined in Section 6.2 in the paper, is extracted and saved in a file called ``trace_{SRC_MAC_ADDR}:{DST_MAC_ADDR}.dot`` 
 * Packets that violated packet coherence property are saved in a file called ``race_{SRC_MAC_ADDR}:{DST_MAC_ADDR}.dot`` 
 * Update isolation violations: SDNRacer prints each pair of versions unisolated, and the specific events in the race.
+
+
+## Analyzing SDNRacer output
+In this section, we walk through how a developer will exam the races and the properties violation reported by SDNRacer.
+
+### Update isolation property
+In this trace, SDNRacer reports on update isolation violation. A visualization of this violation is reported at ``isolation_violation_0.dot``. If the developer examines the graph in the file, he/she will quickly observe that the race is between a reactive version, to LLDP packet, and proactive version, to install rules to ask switches to send LLDP packets to the controller.  This bug is reported as "Violation#2" in our paper.
+
+
 
 
 ## How SDNRacer Works
