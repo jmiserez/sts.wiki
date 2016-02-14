@@ -16,7 +16,7 @@ ___
 ## Components we did not include in the artifact
 
 - All graphs generated for each trace by SDNRacer, due to the large number of files. Graphs can still be generated for individual traces using the scripts provided (see below).
-- An ONOS installation and thus the ability to generate new ONOS traces, due to the number of manual steps required for capturing. However, all traces generated using ONOS are provided and can be analyzed.
+- Scripts to generate new traces with an ONOS controller, due to the number of manual steps required for capturing new traces. However, the modified ONOS source as well as all traces generated using ONOS are provided and can be analyzed.
 
 ___
 
