@@ -190,6 +190,17 @@ In this trace, SDNRacer reports on update isolation violation. A visualization o
 
 ## Generating new random traces
 
+Several configuration files are provided to ease the generation of new random traces. Four files are provided for experimentation:
+
+```
+~/Desktop/sdnracer/sts/config/pldi_floodlight_loadbalancer.py
+~/Desktop/sdnracer/sts/config/pldi_pox_angler_l2_multi_forwarding.py
+~/Desktop/sdnracer/sts/config/pldi_pox_eel_l2_multi_fixed_forwarding.py
+~/Desktop/sdnracer/sts/config/pldi_pox_eel_l2_multi_forwarding.py
+```
+
+Each of these files provides configurations tested within the supplied VM, for different controllers and applications.  
+
 **TODO**
 
 ## How SDNRacer Works
@@ -243,15 +254,13 @@ This section describes how the provided VM was set up.
 
 #### Prerequisites
 
-Download the ISO for Ubuntu 14.04.3 LTS 64-bit Desktop.
-
-- Image:
+- Ubuntu Image:
   - URL: http://releases.ubuntu.com/14.04/ubuntu-14.04.3-desktop-amd64.iso
   - MD5 (please verify): cab6dd5ee6d649ed1b24e807c877c0ae
 
 - VM parameters: 
   - VirtualBox Version 5.0.14 r105127
-  - 4GB RAM, 32GB HDD, 2 CPUs
+  - 4GB+ RAM, 32GB+ HDD, 2 CPUs
   - Use default settings everywhere unless noted otherwise
   - Installation of Ubuntu 14.04.03 LTS 64bit (English, default partitioning settings)
   - User: sdnracer, Password: sdnracer
