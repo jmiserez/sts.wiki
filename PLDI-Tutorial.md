@@ -1,3 +1,18 @@
+**TODO**: Generate a web page from this and host it. 
+
+**TODO**: Check/update all links and script paths.
+
+**TODO**: Remove all TODOs once done!
+
+**TODO**: Set Firefox homepage in VM to where this is hosted.
+
+**TODO**: Update link to VM image.
+
+**TODO**: Update links to zip files.
+
+**TODO**: VM: Put links on the desktop to the necessary scripts.
+
+
 # Artifact for PLDI '16 paper #274: SDNRacer: Concurrency Analysis for Software-Defined Networks
 
 Downloads: the [artifact VM](http://s3.miserez.org/sdnracer-pldi/sdnracer-vm.ova), the [paper](http://s3.miserez.org/sdnracer-pldi/pldi16-paper274.pdf).
@@ -16,36 +31,17 @@ ___
 ## Components we did not include in the artifact
 
 - All graphs generated for each trace by SDNRacer, due to the large number of files. Graphs can still be generated for individual traces using the scripts provided (see below).
+- An ONOS installation and thus the ability to generate new ONOS traces, due to the number of manual steps required for capturing. However, all traces generated using ONOS are provided and can be analyzed.
 
 ___
 
 ## Quick Start: Using the tool
 
-- `cd` to the directory `~/Desktop/sdnracer/sts`
-- Invoking SDNRacer on a provided trace: `./sts/happensbefore/hb_graph.py sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json`
-- The main numeric results will be output to the terminal, graphs (`.dot`) and 
-
-### Running 
-
-
-___
-___
-
-
-**TODO**: Generate a web page from this and host it. 
-
-**TODO**: Check/update all links and script paths.
-
-**TODO**: Remove all TODOs once done!
-
-**TODO**: Set Firefox homepage in VM to where this is hosted.
-
-**TODO**: Update link to VM image.
-
-**TODO**: Update links to zip files.
-
-**TODO**: VM: Put links on the desktop to the necessary scripts.
-
+- Setup the VM, user/pass is "sdnracer".
+- On the desktop of the VM, there are a number of howto scripts that explain different scenarios:
+  - `01_howto_run_sdnracer_on_a_single_trace.sh` invokes SDNRacer to analyze one of the provided traces.
+  - `02_howto_reproduce_all_paper_results.sh` reproduces the numbers from table 2 in the paper.
+  - `03_howto_generate_a_new_random_trace.sh` generates a new random trace using our instrumented version of STS and an instrumented controller.
 
 # SDNRacer
 
