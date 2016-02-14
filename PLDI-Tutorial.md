@@ -198,7 +198,7 @@ A virtual machine is provided, with everything installed that is needed to repro
 
 In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them.
 
-In the traces directory run ``./run_paper_results.sh`` to invoke all these scripts.
+In the traces directory (``cd ~/Desktop/sdnracer/sdnracer-traces-artifact``) run ``./run_paper_results.sh`` to invoke all these scripts.
 The scripts will do the following:
 * Load the names of traces used in our excitements from ``scripts/traces.sh``
 * For each trace invoke SDNRacer with all the possible time delta values for the time HB relations, 0..10, and no time filter.
