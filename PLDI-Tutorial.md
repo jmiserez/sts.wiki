@@ -1,3 +1,5 @@
+**TODO**: Generate a web page from this and host it. 
+
 # SDNRacer
 
 In only few years, Software-Defined Networking (SDN) has managed to impose itself as the new way to design and operate computer networks. While the premises of SDN are simple, realizing this vision relies on the ability of developers to build highly sophisticated and reliable SDN control software operating on top of a network: a highly asynchronous and distributed environment. Building such highly asynchronous programs is known to be a very difficult problem due to inadvertently introducing harmful errors. In particular, concurrency violations are an important source of bugs in SDNs, often leading to policy or invariant violations such as blackholes, forwarding loops or non-deterministic forwarding.
@@ -179,7 +181,13 @@ Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in 
 
 ## Reproducing Paper Results
 
+**TODO**: Update link to VM image.
+
+A virtual machine is provided, with everything installed that is needed to reproduce the results. The VM is provided in [OVF 2.0](https://en.wikipedia.org/wiki/Open_Virtualization_Format) format and can be downloaded from [here](http://s3.miserez.org/iracer-pldiartifacteval/sdnracer-vm.ova). Importing the VM was tested with VirtualBox. Username and password are both "sdnracer" (without quotes).
+
 In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them.
+
+**TODO**: Put a link to a terminal in this folder on the desktop.
 
 In the traces directory run ``./run_paper_results.sh`` to invoke all these scripts.
 The scripts will do the following:
@@ -188,8 +196,6 @@ The scripts will do the following:
 * Then it will collect the results from all the runs for all the delta values for the Time-based HB edges and save it in ``data/races_table.csv``.
 * For simplicity, we extract the data for time-delta value =2 and save it in ``data/total_table.csv``. This file is Table 2 in our paper.
 * Plot the figures in the paper, saved in ``figures/*.pdf`` 
-
-
 
 ### Reading the results
 
@@ -229,20 +235,13 @@ The main results, reported in Table 2 in the paper, are saved to ``data/total_ta
 | <sup> LoadBalancer   <sup/> | <sup> Linear4  <sup/> | <sup> Floodlight    <sup/> | <sup> 5474   <sup/> | <sup> 1036   <sup/> | <sup> 735   <sup/> | <sup> 319121  <sup/> | <sup> 314091  <sup/> | <sup> 4303  <sup/> | <sup> 0       <sup/> | <sup> 727 (0.23%)  <sup/> | <sup> 450      <sup/> | <sup> 53          <sup/> | <sup> 89   <sup/> | <sup> 43          <sup/> | <sup> 0       <sup/> | <sup> 1          <sup/> | <sup> 42     |
 | <sup> LoadBalancer   <sup/> | <sup> BinTree  <sup/> | <sup> Floodlight    <sup/> | <sup> 24612  <sup/> | <sup> 6213   <sup/> | <sup> 2163  <sup/> | <sup> 4705379 <sup/> | <sup> 4642118 <sup/> | <sup> 62031 <sup/> | <sup> 0       <sup/> | <sup> 1230 (0.03%) <sup/> | <sup> 1419     <sup/> | <sup> 183         <sup/> | <sup> 226  <sup/> | <sup> 101         <sup/> | <sup> 0       <sup/> | <sup> 4          <sup/> | <sup> 97     |
 
-___
-
-## Installing SDNRacer.
-A virtual machine is provided, with everything installed that is needed to reproduce the results. The VM is provided in [OVF 2.0](https://en.wikipedia.org/wiki/Open_Virtualization_Format) format and can be downloaded from [here](http://s3.miserez.org/iracer-pldiartifacteval/iracer-pldi-2015-02-12-1043.ova). Importing the VM was tested with VirtualBox. SDNRacer is installed in the Home directory, a link and instructions are visible from the Desktop.
-
-Username and password are both "sdnracer" (without quotes).
 
 ### Custom installation if the provided VM image is not used
-
-The rest of this section describes how the provided VM was set up.
+This section describes how the provided VM was set up.
 
 #### Prerequisites
 
-1) Download the ISO for Ubuntu 14.04.3 LTS 64-bit Desktop 
+Download the ISO for Ubuntu 14.04.3 LTS 64-bit Desktop.
 
 - Image:
   - URL: http://releases.ubuntu.com/14.04/ubuntu-14.04.3-desktop-amd64.iso
@@ -251,10 +250,9 @@ The rest of this section describes how the provided VM was set up.
 - VM parameters: 
   - VirtualBox Version 5.0.14 r105127
   - 8GB RAM, 64GB HDD, 2 CPUs
-  - default settings unless noted otherwise
+  - Use default settings everywhere unless noted otherwise
   - Installation of Ubuntu 14.04.03 LTS 64bit (English, default partitioning settings)
-
-- User: sdnracer, Password: sdnracer
+  - User: sdnracer, Password: sdnracer
 
 - Install the VirtualBox guest additions (if desired, not strictly necessary)
 
@@ -279,6 +277,8 @@ Dependencies due to:
 This assumes an install in the home directory, but any other directory works just as well.
 
 - Download and setup STS, POX, hassel:
+
+**TODO**: Update links to zip files.
 
 ```
 cd ~
