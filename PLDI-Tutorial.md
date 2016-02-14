@@ -17,7 +17,7 @@ ___
     - POX: https://github.com/jmiserez/pox (branches [hb](https://github.com/jmiserez/pox/tree/hb), [eel-hb](https://github.com/jmiserez/pox/tree/eel-hb))
   - Floodlight: https://github.com/jmiserez/floodlight
   - ONOS: https://github.com/jmiserez/onos
-    - ONOS App Samples: https://github.com/jmiserez/onos-app-samples
+    - ONOS App Samples: https://github.com/jmiserez/onos-app-samples (branch [hb](https://github.com/jmiserez/onos-app-samples/tree/hb))
 
 ## Components we did not include in the artifact
 
