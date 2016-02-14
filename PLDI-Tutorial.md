@@ -81,93 +81,94 @@ for more detailed documentation about SDNRacer parameters `` ./sts/happensbefore
 
 The output of this comnmand is as follows:
 
-    $ ./sts/happensbefore/hb_graph.py ~/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json
+    ~/Desktop/sdnracer/sts$ ./sts/happensbefore/hb_graph.py ~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json --data-dep
     Read 320 events.
     Added 306 events.
     Total write operations: 20
     Total read operations: 50
     Processing 190 w/w combinations
     Updating has_path path cache...
-    10%
-    20%
-    30%
-    40%
-    50%
-    60%
-    70%
-    80%
-    90%
-    100%
+    10% 
+    20% 
+    30% 
+    40% 
+    50% 
+    60% 
+    70% 
+    80% 
+    90% 
+    100% 
     Processing 1000 r/w combinations
-    10%
-    20%
-    30%
-    40%
-    50%
-    60%
-    70%
-    80%
-    90%
-    100%
+    10% 
+    20% 
+    30% 
+    40% 
+    50% 
+    60% 
+    70% 
+    80% 
+    90% 
+    100% 
     Updating has_path path cache...
-    Couldn't import dot_parser, loading of dot files will not be possible.
-    Saving HB graph to: /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.dot
-    Storing packet incoherent for 12:34:56:78:01:02->12:34:56:78:02:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:01:02_12:34:56:78:02:02_315.dot
-    Storing packet incoherent for 12:34:56:78:02:02->12:34:56:78:01:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:02:02_12:34:56:78:01:02_363.dot
-    Storing packet incoherent for 12:34:56:78:01:02->12:34:56:78:02:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:01:02_12:34:56:78:02:02_503.dot
-    Storing packet incoherent for 12:34:56:78:02:02->12:34:56:78:01:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:02:02_12:34:56:78:01:02_515.dot
-    Storing packet incoherent for 12:34:56:78:02:02->12:34:56:78:01:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:02:02_12:34:56:78:01:02_672.dot
-    Storing packet incoherent for 12:34:56:78:01:02->12:34:56:78:02:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:01:02_12:34:56:78:02:02_739.dot
-    Storing packet incoherent for 12:34:56:78:02:02->12:34:56:78:01:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:02:02_12:34:56:78:01:02_781.dot
-    Storing packet incoherent_remaining for 12:34:56:78:01:02->12:34:56:78:02:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:01:02_12:34:56:78:02:02_315.dot
-    Storing packet incoherent_remaining for 12:34:56:78:02:02->12:34:56:78:01:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:02:02_12:34:56:78:01:02_363.dot
-    Storing packet incoherent_remaining for 12:34:56:78:01:02->12:34:56:78:02:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:01:02_12:34:56:78:02:02_503.dot
-    Storing packet incoherent_remaining for 12:34:56:78:02:02->12:34:56:78:01:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:02:02_12:34:56:78:01:02_515.dot
-    Storing packet incoherent_remaining for 12:34:56:78:02:02->12:34:56:78:01:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:02:02_12:34:56:78:01:02_781.dot
-    Storing packet entry for 12:34:56:78:02:02->12:34:56:78:01:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/entry_12:34:56:78:02:02_12:34:56:78:01:02_672.dot
-    Storing packet entry for 12:34:56:78:01:02->12:34:56:78:02:02 in /Users/ahassany/repos/clean-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/entry_12:34:56:78:01:02_12:34:56:78:02:02_739.dot
+    Saving HB graph to: /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.dot
+    Storing packet incoherent for 12:34:56:78:01:02->12:34:56:78:02:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:01:02_12:34:56:78:02:02_315.dot 
+    Storing packet incoherent for 12:34:56:78:02:02->12:34:56:78:01:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:02:02_12:34:56:78:01:02_363.dot 
+    Storing packet incoherent for 12:34:56:78:01:02->12:34:56:78:02:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:01:02_12:34:56:78:02:02_503.dot 
+    Storing packet incoherent for 12:34:56:78:02:02->12:34:56:78:01:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:02:02_12:34:56:78:01:02_515.dot 
+    Storing packet incoherent for 12:34:56:78:02:02->12:34:56:78:01:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:02:02_12:34:56:78:01:02_672.dot 
+    Storing packet incoherent for 12:34:56:78:01:02->12:34:56:78:02:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:01:02_12:34:56:78:02:02_739.dot 
+    Storing packet incoherent for 12:34:56:78:02:02->12:34:56:78:01:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_12:34:56:78:02:02_12:34:56:78:01:02_781.dot 
+    Storing packet incoherent_remaining for 12:34:56:78:01:02->12:34:56:78:02:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:01:02_12:34:56:78:02:02_315.dot 
+    Storing packet incoherent_remaining for 12:34:56:78:02:02->12:34:56:78:01:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:02:02_12:34:56:78:01:02_363.dot 
+    Storing packet incoherent_remaining for 12:34:56:78:01:02->12:34:56:78:02:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:01:02_12:34:56:78:02:02_503.dot 
+    Storing packet incoherent_remaining for 12:34:56:78:02:02->12:34:56:78:01:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:02:02_12:34:56:78:01:02_515.dot 
+    Storing packet incoherent_remaining for 12:34:56:78:02:02->12:34:56:78:01:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/incoherent_remaining_12:34:56:78:02:02_12:34:56:78:01:02_781.dot 
+    Storing packet covered for 12:34:56:78:02:02->12:34:56:78:01:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/covered_12:34:56:78:02:02_12:34:56:78:01:02_672.dot 
+    Storing packet covered for 12:34:56:78:01:02->12:34:56:78:02:02 in /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/covered_12:34:56:78:01:02_12:34:56:78:02:02_739.dot 
     Saving all races graph in just_races.dot
-    
+
     ######## Update isolation violations ########
+    Saving update isolation violation graph to /home/sdnracer/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/isolation_violation_0.dot
     V1:React to event 121, OFPT_PACKET_IN
-      Eventing racing: [130, 143]
+        Eventing racing: [130, 143]
     V2:Practive version 0
-      Eventing racing: [91, 97]
-    
-    
+        Eventing racing: [91, 97]
+
+
     ########## Summary ###########
     * Race analysis *
-      Total number of events in the trace: 306
-      Total number of events with read operations: 50
-      Total number of events with write operations: 20
-      Total number of events with read or write operations: 70
-      Total number of observed races without any filters: 405
-      Total number of commuting races: 235
-      Total number of races filtered by Time HB edges: 159
-      Total number of races covered by data dependency: 0
-      Remaining number of races after applying all enabled filters: 11 (2.72%)
-    
-    
-    
+    Total number of events in the trace: 306
+    Total number of events with read operations: 50
+    Total number of events with write operations: 20
+    Total number of events with read or write operations: 70
+    Total number of observed races without any filters: 405
+    Total number of commuting races: 235
+    Total number of races filtered by Time HB edges: 159
+    Total number of races covered by data dependency: 4
+    Remaining number of races after applying all enabled filters: 7 (1.73%)
+
+
+
     * Properties analysis *
-      Number of observed network updates: 30
-      Number of update isolation violations: 1
-    
-      Total number of packets in the traces: 20
-      Number of packet coherence violations: 7
-      Number of packet coherence violations filtered due covered races:  0
-      Number of packet coherence but only on the first switch in the update:  2
-      Number of packet coherence violations after filtering covered races:  5
+    Number of observed network updates: 28
+    Number of update isolation violations: 1
+
+    Total number of packets in the traces: 20
+    Number of packet coherence violations: 7
+    Number of packet coherence violations filtered due covered races:  2
+    Number of packet coherence but only on the first switch in the update:  0
+    Number of packet coherence violations after filtering covered races:  5
     * Timing information *
-      Done. Time elapsed: 1.08230495453 s
-      load_trace: 0.0766539573669 s
-      detect_races: 0.0494561195374 s
-      extract_traces_time: 0.0124700069427 s
-      find_reactive_cmds_time: 0.00062894821167 s
-      find_proactive_cmds_time: 0.0130178928375 s
-      find_covered_races_time: 1.19209289551e-06 s
-      per_packet_inconsistent_time: 0.000959873199463 s
-      find_inconsistent_update_time: 4.91142272949e-05 s
+    Done. Time elapsed: 0.396902084351 s
+    load_trace: 0.127420186996 s
+    detect_races: 0.0505919456482 s
+    extract_traces_time: 0.00830388069153 s
+    find_reactive_cmds_time: 0.000689029693604 s
+    find_proactive_cmds_time: 0.0572171211243 s
+    find_covered_races_time: 0.0188980102539 s
+    per_packet_inconsistent_time: 0.000638961791992 s
+    find_inconsistent_update_time: 3.50475311279e-05 s
+
       
 ## Overview of SDNRacer output
 As we can observe from the output, this trace has 306 events, of which 50 contain read operations and 20 contains write operations. By just using the HB model described in Section 4 in the paper, SDNRacer reports 405 races. By applying commute filter, SDNRacer filters 235 out of the 405 races.
