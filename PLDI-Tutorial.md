@@ -1,18 +1,3 @@
-**TODO**: Generate a web page from this and host it. 
-
-**TODO**: Check/update all links and script paths.
-
-**TODO**: Remove all TODOs once done!
-
-**TODO**: Set Firefox homepage in VM to where this is hosted.
-
-**TODO**: Update link to VM image.
-
-**TODO**: Update links to zip files.
-
-**TODO**: VM: Put links on the desktop to the necessary scripts.
-
-
 # Artifact for PLDI '16 paper #274: SDNRacer: Concurrency Analysis for Software-Defined Networks
 
 Downloads: the [artifact VM](http://s3.miserez.org/sdnracer-pldi/sdnracer-vm.ova), the [paper](http://s3.miserez.org/sdnracer-pldi/pldi16-paper274.pdf).
