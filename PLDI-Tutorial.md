@@ -2,12 +2,13 @@
 
 Downloads: the [artifact VM](http://s3.miserez.org/sdnracer-pldi/sdnracer-vm.ova), the [paper](http://s3.miserez.org/sdnracer-pldi/pldi16-paper274.pdf).
 
-Note: The tool itself is called SDNRacer, not iRacer as described in the paper.
+Note: The tool is now called SDNRacer.
+___
 
 ## Artifact contents
 
-- A VM in OVA 2.0 format, suitable for use with VirtualBox.
-- SDNRacer (`hb_graph.py`), including source code.
+- A VM in OVA 2.0 format, suitable for use with VirtualBox. Username/password are both "sdnracer". Information on how the VM was setup is provided at the end of this document.
+- STS/SDNRacer (`hb_graph.py`), including all source code.
 - All traces, configurations, and scripts used to generate the results from the paper.
 - A script to easily reproduce all results from Table 2 (runtime ~3 hours).
 - Modified POX and Floodlight controllers, and scripts to generate new random traces that use these controllers.
@@ -16,8 +17,19 @@ Note: The tool itself is called SDNRacer, not iRacer as described in the paper.
 
 - All graphs generated for each trace by SDNRacer, due to the large number of files. Graphs can still be generated for individual traces using the scripts provided (see below).
 
-____
-____
+___
+
+## Quick Start: Using the tool
+
+- `cd` to the directory `~/Desktop/sdnracer/sts`
+- Invoking SDNRacer on a provided trace: `./sts/happensbefore/hb_graph.py sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json`
+- The main numeric results will be output to the terminal, graphs (`.dot`) and 
+
+### Running 
+
+
+___
+___
 
 
 **TODO**: Generate a web page from this and host it. 
