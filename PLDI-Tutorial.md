@@ -263,8 +263,6 @@ Download the ISO for Ubuntu 14.04.3 LTS 64-bit Desktop.
   - Installation of Ubuntu 14.04.03 LTS 64bit (English, default partitioning settings)
   - User: sdnracer, Password: sdnracer
 
-- Install the VirtualBox guest additions (if desired, not strictly necessary)
-
 - Install the following packages on top of the fresh install:
 
 ```
