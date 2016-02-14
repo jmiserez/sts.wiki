@@ -1,3 +1,25 @@
+# Artifact for PLDI '16 paper #274: SDNRacer: Concurrency Analysis for Software-Defined Networks
+
+Downloads: the [artifact VM](http://s3.miserez.org/sdnracer-pldi/sdnracer-vm.ova), the [paper](http://s3.miserez.org/sdnracer-pldi/pldi16-paper274.pdf).
+
+Note: The tool itself is called SDNRacer, not iRacer as described in the paper.
+
+## Artifact contents
+
+- A VM in OVA 2.0 format, suitable for use with VirtualBox.
+- SDNRacer (`hb_graph.py`), including source code.
+- All traces, configurations, and scripts used to generate the results from the paper.
+- A script to easily reproduce all results from Table 2 (runtime ~3 hours).
+- Modified POX and Floodlight controllers, and scripts to generate new random traces that use these controllers.
+
+## Components we did not include in the artifact
+
+- All graphs generated for each trace by SDNRacer, due to the large number of files. Graphs can still be generated for individual traces using the scripts provided (see below).
+
+____
+____
+
+
 **TODO**: Generate a web page from this and host it. 
 
 **TODO**: Check/update all links and script paths.
