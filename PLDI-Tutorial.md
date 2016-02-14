@@ -268,7 +268,7 @@ Download the ISO for Ubuntu 14.04.3 LTS 64-bit Desktop.
 - Install the following packages on top of the fresh install:
 
 ```
-$ sudo apt-get install git build-essential python-dev ant openjdk-7-jdk python-docutils python-networkx xdot graphviz python-pygraphviz python-matplotlib python-scipy python-numpy
+$ sudo apt-get install git build-essential python-dev ant openjdk-7-jdk python-docutils python-networkx xdot graphviz python-pygraphviz python-matplotlib python-scipy python-numpy gnuplot
 ```
 
 Dependencies due to:
@@ -278,7 +278,7 @@ Dependencies due to:
 - STS: python-docutils
 - SDNRacer: python-networkx
 - Viewing .dot files: xdot, graphviz
-- Plotting: matplotlib, scipy
+- Plotting: matplotlib, scipy, gnuplot
 - Clustering: numpy
 
 #### Installation of the SDNRacer code
