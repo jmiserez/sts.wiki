@@ -258,7 +258,7 @@ Download the ISO for Ubuntu 14.04.3 LTS 64-bit Desktop.
 
 - VM parameters: 
   - VirtualBox Version 5.0.14 r105127
-  - 8GB RAM, 64GB HDD, 2 CPUs
+  - 4GB RAM, 32GB HDD, 2 CPUs
   - Use default settings everywhere unless noted otherwise
   - Installation of Ubuntu 14.04.03 LTS 64bit (English, default partitioning settings)
   - User: sdnracer, Password: sdnracer
