@@ -6,6 +6,13 @@
 
 **TODO**: Set Firefox homepage in VM to where this is hosted.
 
+**TODO**: Update link to VM image.
+
+**TODO**: Update links to zip files.
+
+**TODO**: VM: Put links on the desktop to the necessary scripts.
+
+
 # SDNRacer
 
 In only few years, Software-Defined Networking (SDN) has managed to impose itself as the new way to design and operate computer networks. While the premises of SDN are simple, realizing this vision relies on the ability of developers to build highly sophisticated and reliable SDN control software operating on top of a network: a highly asynchronous and distributed environment. Building such highly asynchronous programs is known to be a very difficult problem due to inadvertently introducing harmful errors. In particular, concurrency violations are an important source of bugs in SDNs, often leading to policy or invariant violations such as blackholes, forwarding loops or non-deterministic forwarding.
@@ -187,13 +194,9 @@ Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in 
 
 ## Reproducing Paper Results
 
-**TODO**: Update link to VM image.
-
 A virtual machine is provided, with everything installed that is needed to reproduce the results. The VM is provided in OVF 2.0 format and can be downloaded from http://s3.miserez.org/sdnracer/sdnracer-pldi.ova. Importing the VM was tested with VirtualBox. Username and password are both "sdnracer" (without quotes).
 
 In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them.
-
-**TODO**: Put a link to a terminal in this folder on the desktop.
 
 In the traces directory run ``./run_paper_results.sh`` to invoke all these scripts.
 The scripts will do the following:
@@ -283,8 +286,6 @@ Dependencies due to:
 This assumes an install in the home directory, but any other directory works just as well.
 
 - Download and setup STS, POX, hassel:
-
-**TODO**: Update links to zip files.
 
 ```
 cd ~
