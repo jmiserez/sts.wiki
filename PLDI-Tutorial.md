@@ -185,7 +185,7 @@ Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in 
 
 **TODO**: Update link to VM image.
 
-A virtual machine is provided, with everything installed that is needed to reproduce the results. The VM is provided in [OVF 2.0](https://en.wikipedia.org/wiki/Open_Virtualization_Format) format and can be downloaded from [here](http://s3.miserez.org/iracer-pldiartifacteval/sdnracer-vm.ova). Importing the VM was tested with VirtualBox. Username and password are both "sdnracer" (without quotes).
+A virtual machine is provided, with everything installed that is needed to reproduce the results. The VM is provided in OVF 2.0 format and can be downloaded from http://s3.miserez.org/sdnracer/sdnracer-pldi.ova. Importing the VM was tested with VirtualBox. Username and password are both "sdnracer" (without quotes).
 
 In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them.
 
