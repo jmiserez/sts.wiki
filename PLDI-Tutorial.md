@@ -177,16 +177,6 @@ In order to check packet coherence property, SDNRacer need to extract the packet
 ### Checking Packet Coherence
 Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in ``hb_graph.py``.
 
-
-## Manually Installing SDNRacer.
-
-    $ git clone git://github.com/jmiserez/sts.git
-    $ cd sts
-    $ git submodule update --init --recursive
-    $ ./tools/install_hassel_python.sh
-
-
-
 ## Reproducing Paper Results
 
 In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them.
@@ -238,3 +228,103 @@ The main results, reported in Table 2 in the paper, are saved to ``data/total_ta
 | <sup> LoadBalancer   <sup/> | <sup> Single4  <sup/> | <sup> Floodlight    <sup/> | <sup> 3889   <sup/> | <sup> 822    <sup/> | <sup> 476   <sup/> | <sup> 703864  <sup/> | <sup> 685158  <sup/> | <sup> 16492 <sup/> | <sup> 0       <sup/> | <sup> 2214 (0.31%) <sup/> | <sup> 449      <sup/> | <sup> 79          <sup/> | <sup> 77   <sup/> | <sup> 22          <sup/> | <sup> 0       <sup/> | <sup> 22         <sup/> | <sup> 0      |
 | <sup> LoadBalancer   <sup/> | <sup> Linear4  <sup/> | <sup> Floodlight    <sup/> | <sup> 5474   <sup/> | <sup> 1036   <sup/> | <sup> 735   <sup/> | <sup> 319121  <sup/> | <sup> 314091  <sup/> | <sup> 4303  <sup/> | <sup> 0       <sup/> | <sup> 727 (0.23%)  <sup/> | <sup> 450      <sup/> | <sup> 53          <sup/> | <sup> 89   <sup/> | <sup> 43          <sup/> | <sup> 0       <sup/> | <sup> 1          <sup/> | <sup> 42     |
 | <sup> LoadBalancer   <sup/> | <sup> BinTree  <sup/> | <sup> Floodlight    <sup/> | <sup> 24612  <sup/> | <sup> 6213   <sup/> | <sup> 2163  <sup/> | <sup> 4705379 <sup/> | <sup> 4642118 <sup/> | <sup> 62031 <sup/> | <sup> 0       <sup/> | <sup> 1230 (0.03%) <sup/> | <sup> 1419     <sup/> | <sup> 183         <sup/> | <sup> 226  <sup/> | <sup> 101         <sup/> | <sup> 0       <sup/> | <sup> 4          <sup/> | <sup> 97     |
+
+___
+
+## Installing SDNRacer.
+A virtual machine is provided, with everything installed that is needed to reproduce the results. The VM is provided in [OVF 2.0](https://en.wikipedia.org/wiki/Open_Virtualization_Format) format and can be downloaded from [here](http://s3.miserez.org/iracer-pldiartifacteval/iracer-pldi-2015-02-12-1043.ova). Importing the VM was tested with VirtualBox. SDNRacer is installed in the Home directory, a link and instructions are visible from the Desktop.
+
+Username and password are both "sdnracer" (without quotes).
+
+### Custom installation if the provided VM image is not used
+
+The rest of this section describes how the provided VM was set up.
+
+#### Prerequisites
+
+1) Download the ISO for Ubuntu 14.04.3 LTS 64-bit Desktop 
+
+- Image:
+  - URL: http://releases.ubuntu.com/14.04/ubuntu-14.04.3-desktop-amd64.iso
+  - MD5 (please verify): cab6dd5ee6d649ed1b24e807c877c0ae
+
+- VM parameters: 
+  - VirtualBox Version 5.0.14 r105127
+  - 8GB RAM, 64GB HDD, 2 CPUs
+  - default settings unless noted otherwise
+  - Installation of Ubuntu 14.04.03 LTS 64bit (English, default partitioning settings)
+
+- User: sdnracer, Password: sdnracer
+
+- Install the VirtualBox guest additions (if desired, not strictly necessary)
+
+- Install the following packages on top of the fresh install:
+
+```
+$ sudo apt-get install git build-essential python-dev ant openjdk-7-jdk python-docutils python-networkx xdot graphviz python-pygraphviz python-matplotlib python-scipy python-numpy
+```
+
+Dependencies due to:
+- General: git, build-essential
+- Hassel: python-dev
+- Floodlight: ant, openjdk-7-jdk
+- STS: python-docutils
+- SDNRacer: python-networkx
+- Viewing .dot files: xdot, graphviz
+- Plotting: matplotlib, scipy
+- Clustering: numpy
+
+#### Installation of the SDNRacer code
+
+This assumes an install in the home directory, but any other directory works just as well.
+
+- Download and setup STS, POX, hassel:
+
+```
+cd ~
+wget http://s3.miserez.org/iracer-pldiartifacteval/sts-hb.zip
+wget http://s3.miserez.org/iracer-pldiartifacteval/pox-hb.zip
+unzip sts-hb.zip
+unzip pox-hb.zip
+mv sts-hb sts
+rmdir sts/pox
+mv pox-hb sts/pox
+rmdir sts/sts/hassel
+cd sts
+git clone https://bitbucket.org/colin_scott/hassel-sts.git sts/hassel
+export ARCHFLAGS=-Wno-error=unused-command-line-argument-hard-error-in-future
+(cd sts/hassel/hsa-python && source setup.sh)
+```
+
+- Download Floodlight, and build the jar file:
+
+```
+cd ~
+wget http://s3.miserez.org/iracer-pldiartifacteval/floodlight-hb.zip
+unzip floodlight-hb.zip
+mv floodlight-hb floodlight
+cd floodlight
+ant
+```
+
+#### Installation of the SDNRacer code for contributers
+Instructions such as the following may appear in other documentation meant for contributers. The instructions above are equivalent, and it is *not* necessary to run both for the PLDI artifact evaluation.
+
+SDNRacer, STS, POX, Hassel:
+```
+cd ~
+git clone https://github.com/jmiserez/sts.git
+cd sts
+git checkout hb
+git submodule update --init --recursive
+./tools/install_hassel_python.sh
+```
+
+Floodlight:
+```
+cd ~
+git clone https://github.com/jmiserez/floodlight.git
+cd floodlight
+git checkout hb
+ant
+```
