@@ -196,9 +196,9 @@ Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in 
 
 A virtual machine is provided, with everything installed that is needed to reproduce the results. The VM is provided in OVF 2.0 format and can be downloaded from http://s3.miserez.org/sdnracer/sdnracer-pldi.ova. Importing the VM was tested with VirtualBox. Username and password are both "sdnracer" (without quotes).
 
-In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them.
+In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them. This will take around 3 hours to complete.
 
-In the traces directory (``cd ~/Desktop/sdnracer/sdnracer-traces-artifact``) run ``./run_paper_results.sh`` to invoke all these scripts.
+In the traces directory (``cd ~/Desktop/sdnracer/sdnracer-traces-artifact``) run ``./scripts/run_paper_results.sh --sts ../sts/`` to invoke all these scripts.
 The scripts will do the following:
 * Load the names of traces used in our excitements from ``scripts/traces.sh``
 * For each trace invoke SDNRacer with all the possible time delta values for the time HB relations, 0..10, and no time filter.
