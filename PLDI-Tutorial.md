@@ -8,10 +8,16 @@ ___
 ## Artifact contents
 
 - A VM in OVA 2.0 format, suitable for use with VirtualBox. Username/password are both "sdnracer". Information on how the VM was setup is provided at the end of this document.
-- STS/SDNRacer (`hb_graph.py`), including all source code.
+- STS/SDNRacer (`hb_graph.py`).
 - All traces, configurations, and scripts used to generate the results from the paper.
 - A script to easily reproduce all results from Table 2 and the figures in the paper (runtime ~3 hours).
 - Instrumented versions of POX and Floodlight controllers, and scripts to generate new traces that use these controllers.
+- All source code is included in the artifact, however it may also be viewed directly on Github:
+  - SDNRacer: https://github.com/jmiserez/sts
+    - POX: https://github.com/jmiserez/pox (branches [hb](https://github.com/jmiserez/pox/tree/hb), [eel-hb](https://github.com/jmiserez/pox/tree/eel-hb))
+  - Floodlight: https://github.com/jmiserez/floodlight
+  - ONOS: https://github.com/jmiserez/onos
+    - ONOS App Samples: https://github.com/jmiserez/onos-app-samples
 
 ## Components we did not include in the artifact
 
