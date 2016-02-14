@@ -1,5 +1,7 @@
 **TODO**: Generate a web page from this and host it. 
 
+**TODO**: Check/update all links and script paths.
+
 **TODO**: Remove all TODOs once done!
 
 # SDNRacer
