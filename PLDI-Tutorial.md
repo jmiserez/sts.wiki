@@ -15,14 +15,14 @@ ___
 - All source code is included in the artifact, however it may also be viewed directly on Github:
   - SDNRacer: https://github.com/jmiserez/sts
     - POX: https://github.com/jmiserez/pox (branches [hb](https://github.com/jmiserez/pox/tree/hb), [eel-hb](https://github.com/jmiserez/pox/tree/eel-hb))
-  - Floodlight: https://github.com/jmiserez/floodlight
-  - ONOS: https://github.com/jmiserez/onos
+  - Floodlight: https://github.com/jmiserez/floodlight (branch [hb](https://github.com/jmiserez/floodlight/tree/hb))
+  - ONOS: https://github.com/jmiserez/onos (branch [hb](https://github.com/jmiserez/onos/tree/hb))
     - ONOS App Samples: https://github.com/jmiserez/onos-app-samples (branch [hb](https://github.com/jmiserez/onos-app-samples/tree/hb))
 
 ## Components we did not include in the artifact
 
 - All graphs generated for each trace by SDNRacer, due to the large number of files. Graphs can still be generated for individual traces using the scripts provided (see below).
-- Scripts to generate new traces with an ONOS controller, due to the number of manual steps required for capturing new traces. However, the modified ONOS source as well as all traces generated using ONOS are provided and can be analyzed.
+- Scripts to generate new traces with an ONOS controller, due to the number of manual steps required for capturing new traces. However, the instrumented ONOS source as well as all traces generated using ONOS are provided and can be analyzed.
 
 ___
 
