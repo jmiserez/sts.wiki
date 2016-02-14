@@ -13,11 +13,12 @@ ___
 - A script to easily reproduce all results from Table 2 and the figures in the paper (runtime ~3 hours).
 - Instrumented versions of POX and Floodlight controllers, and scripts to generate new traces that use these controllers.
 - All source code is included in the artifact, however it may also be viewed directly on Github:
-  - SDNRacer: https://github.com/jmiserez/sts
+  - SDNRacer: https://github.com/jmiserez/sts (branch [hb](https://github.com/jmiserez/sts/tree/hb))
     - POX: https://github.com/jmiserez/pox (branches [hb](https://github.com/jmiserez/pox/tree/hb), [eel-hb](https://github.com/jmiserez/pox/tree/eel-hb))
   - Floodlight: https://github.com/jmiserez/floodlight (branch [hb](https://github.com/jmiserez/floodlight/tree/hb))
   - ONOS: https://github.com/jmiserez/onos (branch [hb](https://github.com/jmiserez/onos/tree/hb))
     - ONOS App Samples: https://github.com/jmiserez/onos-app-samples (branch [hb](https://github.com/jmiserez/onos-app-samples/tree/hb))
+  - Trace files: https://github.com/jmiserez/sdnracer-traces (branch [artifact](https://github.com/jmiserez/sdnracer-traces/tree/artifact))
 
 ## Components we did not include in the artifact
 
