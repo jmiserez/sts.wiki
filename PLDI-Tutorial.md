@@ -25,8 +25,8 @@ ___
 - A VM in OVA 2.0 format, suitable for use with VirtualBox. Username/password are both "sdnracer". Information on how the VM was setup is provided at the end of this document.
 - STS/SDNRacer (`hb_graph.py`), including all source code.
 - All traces, configurations, and scripts used to generate the results from the paper.
-- A script to easily reproduce all results from Table 2 (runtime ~3 hours).
-- Modified POX and Floodlight controllers, and scripts to generate new random traces that use these controllers.
+- A script to easily reproduce all results from Table 2 and the figures in the paper (runtime ~3 hours).
+- Instrumented versions of POX and Floodlight controllers, and scripts to generate new traces that use these controllers.
 
 ## Components we did not include in the artifact
 
