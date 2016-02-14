@@ -185,7 +185,9 @@ In this section, we walk through how a developer will exam the races and the pro
 In this trace, SDNRacer reports on update isolation violation. A visualization of this violation is reported at ``isolation_violation_0.dot``. If the developer examines the graph in the file, he/she will quickly observe that the race is between a reactive version, to LLDP packet, and proactive version, to install rules to ask switches to send LLDP packets to the controller.  This bug is reported as "Violation#2" in our paper.
 
 
+## Generating new random traces
 
+**TODO**
 
 ## How SDNRacer Works
 In this section briefly link the important aspects of the paper to our implementation.
