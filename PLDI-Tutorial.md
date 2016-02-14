@@ -275,38 +275,6 @@ Dependencies due to:
 
 This assumes an install in the home directory, but any other directory works just as well.
 
-- Download and setup STS, POX, hassel:
-
-```
-cd ~
-wget http://s3.miserez.org/iracer-pldiartifacteval/sts-hb.zip
-wget http://s3.miserez.org/iracer-pldiartifacteval/pox-hb.zip
-unzip sts-hb.zip
-unzip pox-hb.zip
-mv sts-hb sts
-rmdir sts/pox
-mv pox-hb sts/pox
-rmdir sts/sts/hassel
-cd sts
-git clone https://bitbucket.org/colin_scott/hassel-sts.git sts/hassel
-export ARCHFLAGS=-Wno-error=unused-command-line-argument-hard-error-in-future
-(cd sts/hassel/hsa-python && source setup.sh)
-```
-
-- Download Floodlight, and build the jar file:
-
-```
-cd ~
-wget http://s3.miserez.org/iracer-pldiartifacteval/floodlight-hb.zip
-unzip floodlight-hb.zip
-mv floodlight-hb floodlight
-cd floodlight
-ant
-```
-
-#### Installation of the SDNRacer code for contributers
-Instructions such as the following may appear in other documentation meant for contributers. The instructions above are equivalent, and it is *not* necessary to run both for the PLDI artifact evaluation.
-
 SDNRacer, STS, POX, Hassel:
 ```
 cd ~
