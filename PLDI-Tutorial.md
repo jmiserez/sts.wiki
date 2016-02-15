@@ -225,7 +225,7 @@ cd ~/Desktop/sdnracer/sts
 ./simulator.py -L logging.cfg -c config/pldi_onos.py
 ```
 
-Now you may invoke SDNRacer to analyze the trace:
+You may close the the second (ONOS) terminal now, and invoke SDNRacer to analyze the trace:
 ```
 ./sts/happensbefore/hb_graph.py plditraces/trace_onos_ifwdnoinstr-MeshTopology2-steps200/hb.json
 ```
