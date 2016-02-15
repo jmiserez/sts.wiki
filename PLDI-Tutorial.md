@@ -245,7 +245,7 @@ This folder will contain the new trace file (`hb.json`) as well as a copy of the
 
 #### Generating new ONOS traces
 
-In a second terminal, run ONOS:
+For ONOS (`pldi_onos.py`), the above procedure will not work. Additional steps are needed. In a second terminal, run ONOS:
 
 ```
 export ONOS_ROOT=~/Desktop/sdnracer/onos
