@@ -68,6 +68,21 @@ After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), all SDNRa
 - Figure 5: Report5 the effectiveness HB time rule. This figure saved at  ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig5_time_cdf.pdf``
 - Figure 6: Report the runtime SDNRacer takes to analyze traces: ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig5_time_cdf.pdf``. Note: because benchmarking is a specific to the machine, we included the benchmark results from the specific machine we used at ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/benchmark_data/`` and this is what is plotted. Also, note our results are faster than the paper (we will update the camera ready) since we did some optimization in our code (primarily serialization/deserialization and memory management). If the reviewer is interested in running the benchmark code locally they can invoke the following (it will take few hours) ``cd /home/sdnracer/Desktop/sdnracer/sdnracer-traces/; benchmark.sh``
  
+ 
+ Additionally in the paper we discoverd two update isolation violations. These results can be reproduced as follow:
+ 
+ *Violation 1* In Floodlight
+ 
+     $ cd ~/Desktop/sdnracer/sts/
+     sdnracer@sdnracer-VirtualBox:~/Desktop/sdnracer/sts$ ./sts/happensbefore/hb_graph.py --data-dep ../sdnracer-traces/trace_floodlight_loadbalancer-StarTopology4-steps200/hb.json
+The HB graph is violation can be visualized using: ``xdot ~/Desktop/sdnracer/sdnracer-traces/trace_floodlight_loadbalancer-StarTopology4-steps200/isolation_violation_100.dot `` or anyother number. You will notice that Floodlight is receiving two PacketIn events for the same destination. However, it issues to writes on each it send the packet to a different port (``ofp_action_output(port=?)`` in the graph).
+
+*Violation 2* In POX, this case is explained in more details in Section 2. But 
+
+      $ cd ~/Desktop/sdnracer/sts;
+      $ ./sts/happensbefore/hb_graph.py ~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json --data-dep
+      $ xdot ~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/isolation_violation_0.dot
+ 
 # Explain the bug!!!!!!
 
 
