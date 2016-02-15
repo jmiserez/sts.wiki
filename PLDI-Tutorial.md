@@ -249,11 +249,11 @@ The newly generated trace will be written to a subfolder within the `~/Desktop/s
 ~/Desktop/sdnracer/sts/plditraces/trace_pox_l2_multi-StarTopology2-steps200
 ```
 
-This folder will contain the new trace file (`hb.json`) as well as a copy of the configuration file that was used to generate this specific trace (`orig_config.py`).
+This folder will contain the new trace file (`hb.json`) as well as a copy of the configuration file that was used to generate this specific trace (`orig_config.py`). Note that the name of the output folder may depend on the parameters specified in the configuration.
 
 #### Modifying configuration files
 
-The provided configuration files may be easily modified, please see the comments within the files themselves on how to do this. E.g. the network topology or the length (steps) of the generated trace may be changed. Note that the name of the output folder may depend on the parameters specified in the configuration.
+The provided configuration files may be easily modified, please see the comments within the files themselves on how to do this. E.g. the network topology or the length (steps) of the generated trace may be changed by commenting in/out blocks of code.
 
 The configuration files and parameters used to generate the results for the paper may be inspected, each trace directory contains the specific configuration (`orig_config.py`) used, e.g.:
 
