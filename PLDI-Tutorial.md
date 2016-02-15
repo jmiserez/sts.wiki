@@ -41,11 +41,6 @@ This artifact is divided into three primary sections. The first section is desig
   - ONOS App Samples: https://github.com/jmiserez/onos-app-samples (branch [hb](https://github.com/jmiserez/onos-app-samples/tree/hb))
   - Trace files: https://github.com/jmiserez/sdnracer-traces (branch [artifact](https://github.com/jmiserez/sdnracer-traces/tree/artifact))
 
-#### Components we did not include in the artifact
-
-- All graphs generated for each trace by SDNRacer, due to the large number of files. Graphs can still be generated for individual traces using the scripts provided (see below).
-- Scripts to generate new traces with an ONOS controller, due to the number of manual steps required for capturing new traces. However, the instrumented ONOS source as well as all traces generated using ONOS are provided and can be analyzed.
-
 
 ### Quick Start: Using the tool
 
