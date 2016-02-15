@@ -85,13 +85,14 @@ The Forwarding application is essentially an optimized learning switch applicati
 
 POX is shipped with an implementation of the Forwarding application, called ``l2_multi``. This application takes advantage of the OpenFlow discovery module; which discovers the topology of the network using Link Layer Discovery Protocol (LLDP). The Discovery module injects LLDP packets regularly in the data-plane to discover the topology of the network -- the topology is represented as a graph in the controller. However, LLDP is designed to discover switches and links between them, but not end hosts connected the network. The Forwarding application only learns about end hosts when the host first sends a packet to the network. Then ``l2_multi`` records the location of the host, location is the switch and switch port, in the graph. If an end host is trying to communicate to a host that has not been discovered yet, ``l2_multi`` will flood the network until it is found. If the controller already learned the location of the packet destination, it installs the entire forwarding path for the packet before sending it back to the original switch. When the network changes, for instance, a new link is discovered, the forwarding application will delete all the previously installed rules and recomputes the network paths.
 
-For this example, we will run the Forwarding application on top of a simple network topology with two switches and two hosts. This particular traces is located at ``traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/``. The trace folder should contain a file called ``hb.json``. This file captures the events in the traces and the HB relations among them.
+For this example, we will run the Forwarding application on top of a simple network topology with two switches and two hosts. This particular traces is located at `` ~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200``. The trace folder should contain a file called ``hb.json``. This file captures the events in the traces and the HB relations among them.
 ### Invoking SDNRacer:
 
 We will invoked SDNRacer with it's default arguments,
-for more detailed documentation about SDNRacer parameters `` ./sts/happensbefore/hb_graph.py -h``.
+for more detailed documentation about SDNRacer parameters ``cd ~/Desktop/sdnracer/sts; ./sts/happensbefore/hb_graph.py -h``.
 
-`$ ./sts/happensbefore/hb_graph.py ~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json`
+    $ cd ~/Desktop/sdnracer/sts;
+    $ ./sts/happensbefore/hb_graph.py ~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json --data-dep
 
 
 The output of this comnmand is as follows:
@@ -189,7 +190,6 @@ The output of this comnmand is as follows:
 As we can observe from the output, this trace has 306 events, of which 50 contain read operations and 20 contains write operations. By just using the HB model described in Section 4 in the paper, SDNRacer reports 405 races. By applying commute filter, SDNRacer filters 235 out of the 405 races.
 
 The time-based HB relation, filters 159 races. After applying all the filters, SDNRacer report 7 races the developer. SDNRacer saves the races at ``just_races.dot``.
-
 
 The entire HB Graph is saved in ``hb.dot``, however, this file is too large to visualize.
 For ease of analysis, SDNRacer extracts the important information from the graph and save them in different files:
