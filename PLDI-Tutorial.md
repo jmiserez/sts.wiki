@@ -207,15 +207,16 @@ Each of these files provides configurations tested within the supplied VM, for d
 In a second terminal, run ONOS:
 
 ```
-export ONOS_ROOT=~/Desktop/sdnracer/onos/onos
+export ONOS_ROOT=~/Desktop/sdnracer/onos
 export KARAF_ROOT=~/Applications/apache-karaf-3.0.5
 export MAVEN=~/Applications/apache-maven-3.3.9 && source $ONOS_ROOT/tools/dev/bash_profile
+cd "$ONOS_ROOT"
 (sleep 30; onos-app localhost install! ../onos-app-samples/ifwd/target/onos-app-ifwd-1.2.0.oar) & export ONOS_APPS=drivers,openflow && ok clean
 ```
 
-Then, in the first terminal immediately run STS with the ONOS configuration file:
+Then, wait until the ifwd application is installed in ONOS. Once that succeeded, in the first terminal run STS with the ONOS configuration file:
 ```
-./simulator.py -L logging.cfg -c config/pldi_
+./simulator.py -L logging.cfg -c config/pldi_onos.py
 ```
 
 **TODO**
