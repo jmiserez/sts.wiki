@@ -235,6 +235,8 @@ cd ~/Desktop/sdnracer/sts
 ./simulator.py -L logging.cfg -c config/pldi_pox_angler_l2_multi_forwarding.py
 ```
 
+It is possible that an error message is printed after the last round/step (default: 200 steps/rounds) has completed. This is normal, and occurs as the controller may be killed/shutdown abruptly after trace generation finishes.
+
 The newly generated trace will be written to a subfolder within the `~/Desktop/sdnracer/sts/plditraces` directory. Here, the trace will be stored in the following directory:
 
 ```
@@ -255,7 +257,7 @@ cd "$ONOS_ROOT"
 (sleep 30; onos-app localhost install! ../onos-app-samples/ifwd/target/onos-app-ifwd-1.2.0.oar) & export ONOS_APPS=drivers,openflow && ok clean
 ```
 
-Wait until you see the following:
+Wait approx. 30s until you see the following message from ONOS:
 ```
 onos> {"name":"org.onosproject.ifwd","id":30,"version":"1.2.0","description":"Reactive forwarding application using intent service (experimental)","origin":"ON.Lab","permissions":"[]","featuresRepo":"mvn:org.onosproject/onos-app-ifwd/1.2.0/xml/features","features":"[onos-app-ifwd]","state":"ACTIVE"}
 ```
@@ -266,9 +268,8 @@ cd ~/Desktop/sdnracer/sts
 ./simulator.py -L logging.cfg -c config/pldi_onos.py
 ```
 
-ONOS writes it's output to `~/Applications/apache-karaf-3.0.5/data/log/karaf.log`, STS reads this as it is written.
+An error message may be printed after the last round of trace generation finishes, this is normal. You may close the the second (ONOS) terminal now, and invoke SDNRacer to analyze the trace:
 
-You may close the the second (ONOS) terminal now, and invoke SDNRacer to analyze the trace:
 ```
 ./sts/happensbefore/hb_graph.py plditraces/trace_onos_ifwdnoinstr-MeshTopology2-steps200/hb.json
 ```
