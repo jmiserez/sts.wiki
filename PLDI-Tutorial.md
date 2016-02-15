@@ -76,9 +76,9 @@ Additionally in the paper we discoverd two update isolation violations. These re
      $ cd ~/Desktop/sdnracer/sts/
      sdnracer@sdnracer-VirtualBox:~/Desktop/sdnracer/sts$ ./sts/happensbefore/hb_graph.py --data-dep ../sdnracer-traces/trace_floodlight_loadbalancer-StarTopology4-steps200/hb.json
 
-The HB graph is violation can be visualized using: ``xdot ~/Desktop/sdnracer/sdnracer-traces/trace_floodlight_loadbalancer-StarTopology4-steps200/isolation_violation_100.dot `` or anyother number. You will notice that Floodlight is receiving two PacketIn events for the same destination. However, it issues to writes on each it send the packet to a different port (``ofp_action_output(port=?)`` in the graph).
+SDNRacer extract a subgraph of the HB relations that point directly to the violation (for ease of use). This subgraph can be visualized using: ``xdot ~/Desktop/sdnracer/sdnracer-traces/trace_floodlight_loadbalancer-StarTopology4-steps200/isolation_violation_100.dot ``. Looking the subgraph, you will notice that Floodlight is receiving two unordered ```PacketIn``` events for the same destination. However, Floodlight respond to the ``PacketIn`` events by issuing two different unordered writes (``FlowMod`` events) and each one of these writes send the packet to a different port (visualized as ``ofp_action_output(port=?)`` in the graph).
 
-- *Violation 2*  In POX, this case is explained in more details in Section 2. This a quick way to reproduce it.
+- *Violation 2*  In POX, this case is explained in more details in [Section 2](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#update-isolation-property). This a quick way to reproduce it.
  
  This vioalation can be reproduced using:
  
