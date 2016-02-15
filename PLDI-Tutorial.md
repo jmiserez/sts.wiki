@@ -9,20 +9,12 @@ Note: The tool is now called SDNRacer.
 ___
 
 # SDNRacer
-
 In only few years, Software-Defined Networking (SDN) has managed to impose itself as the new way to design and operate computer networks. While the premises of SDN are simple, realizing this vision relies on the ability of developers to build highly sophisticated and reliable SDN control software operating on top of a network: a highly asynchronous and distributed environment. Building such highly asynchronous programs is known to be a very difficult problem due to inadvertently introducing harmful errors. In particular, concurrency violations are an important source of bugs in SDNs, often leading to policy or invariant violations such as blackholes, forwarding loops or non-deterministic forwarding.
 
-We present SDNRacer, the first comprehensive dynamic and controller-agnostic concurrency analyzer for production-grade SDNs aimed to discover concurrency violation that are notoriously difficult to avoid, detect and debug. SDNRacer checks for a variety of errors including: (high-level) data races, per-packet consistency, and update consistency. In this tutorial we provide an overview of concurrency errors that can arise in SDNs and how to use the SDNRacer tool to detect them. The tutorial is organized as follows:
+We present SDNRacer, the first comprehensive dynamic and controller-agnostic concurrency analyzer for production-grade SDNs aimed to discover concurrency violation that are notoriously difficult to avoid, detect and debug. SDNRacer checks for a variety of errors including: (high-level) data races, per-packet consistency, and update consistency. 
 
-* SDN concurrency overview
-* Step-by-step guide to running SDNRacer
-* How SDNRacer works
-* SDNRacer implementation details
+This artifact is divided into three primary sections. The [first section](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#section-1-artifact-and-reproducing-the-results) provides overview of the artifact contents and a quick guide to reproducing the results in our paper. In the [second part](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#section-2-running-sdn-racer), we offer more detailed instructions on how to run SDNRacer on a particular network trace and how to interpret the analysis results. In [section three](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#section-3-generating-new-random-traces) we show how to use the instrumented version of STS and different controllers to produce new network traces. Finally, for completeness in [Appendix A](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#extract-section-a-how-sdnracer-works) and [Appendix B](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#extra-section-b-custom-installation-of-sdnracer) we discuss important aspects of our implementation and custom installation of SDNRacer from source respectively. 
 
-Further, we provide all the necessary information required to replicate the results and experiments that analyze 5 different SDN applications as presented in El-Hassany et al. []
-
-
-This artifact is divided into three primary sections. The first section is designed to be a quick howto to reproduce the results in our paper. We also provide an overview of the contents of the artifact. In the second part, we offer more detailed instructions on how to run SDNRacer on a particular network trace. Lastly, we show how to use the instrumented version of STS and different controllers to produce new network traces.
 
 ## Section 1: Artifact and Reproducing the results
 
@@ -291,7 +283,7 @@ You may close the the second (ONOS) terminal now, and invoke SDNRacer to analyze
 ./sts/happensbefore/hb_graph.py plditraces/trace_onos_ifwdnoinstr-MeshTopology2-steps200/hb.json
 ```
 
-## Extract Section A: How SDNRacer Works
+## Appendix A: How SDNRacer Works
 
 In this section briefly link the important aspects of the paper to our implementation.
 
@@ -321,7 +313,7 @@ Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in 
 
 
 
-## Extra Section B: Custom installation of SDNRacer
+## Appendix B: Custom installation of SDNRacer
 
 This section provides details about how to install SDNRacer in a new VM.
 
