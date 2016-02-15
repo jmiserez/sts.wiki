@@ -50,7 +50,7 @@ Doing the same manually is explained the next section.
 After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), all SDNRacer will analyze all the traces. ``02_reproduce_all_paper_results.sh`` invokes some additional scripts to gather the results from all the runs and present them in a nicer way.
 
 
-- Table 2: The main results, reported in Table 2 in the paper, are saved to ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/data/total_table.csv``. This file contains a little more details than presented in our paper. Particularly, is shows the exact number of covered races, while in the paper we just state the best case at the end of Section 8.2 (2.4% for ONOS forwarding application on Single-Topology). Note the numbers changed in 3 cases out of the 29 cases for update isolation property and 8 cases out of the 29 cases for number of updates. This is explained in Appendix C.
+- Table 2: The main results, reported in Table 2 in the paper, are saved to ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/data/total_table.csv``. This file contains a little more details than presented in our paper. Particularly, is shows the exact number of covered races, while in the paper we just state the best case at the end of Section 8.2 (2.4% for ONOS forwarding application on Single-Topology). Note the numbers changed in 3 cases out of the 29 cases for update isolation property and 8 cases out of the 29 cases for number of updates. This is explained in [Appendix C](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#appendix-c-explaining-number-changes-in-table-2).
 - Figure 4: Reports the effectiveness of our filter. This figure saved at  ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig4_filter_cmp_cdf.pdf``
 - Figure 5: Report5 the effectiveness HB time rule. This figure saved at  ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig5_time_cdf.pdf``
 - Figure 6: Report the runtime SDNRacer takes to analyze traces: ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig5_time_cdf.pdf``. Note: because benchmarking is a specific to the machine, we included the benchmark results from the specific machine we used at ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/benchmark_data/`` and this is what is plotted. Also, note our results are faster than the paper (we will update the camera ready) since we did some optimization in our code (primarily serialization/deserialization and memory management). If the reviewer is interested in running the benchmark code locally they can invoke the following (it will take few hours) ``cd /home/sdnracer/Desktop/sdnracer/sdnracer-traces/; benchmark.sh``
@@ -73,8 +73,6 @@ SDNRacer extract a subgraph of the HB relations that point directly to the viola
       $ ./sts/happensbefore/hb_graph.py ~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json --data-dep
       $ xdot ~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/isolation_violation_0.dot
  
-# Explain the bug!!!!!!
-
 
 ## Section 2: Running SDN Racer:
 
