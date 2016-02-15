@@ -423,3 +423,10 @@ cd ~
 cd onos-app-samples
 $MAVEN/bin/mvn clean install -nsu -DskipIT -DskipTests -Dcheckstyle.skip=true
 ```
+
+
+## Appendix C: Explaining number changes in Table 2
+
+In our code, we corrected an issue in the function that counts Reactive Updates (reactive updates are explained in Section 6.1 of the paper). SDNRacer was grouping events into multiple updates. For instance, if we have network update X with write events {A, B} and network update Y with events {C, D}, then SDNRacer was wrongly adding event A to Y (then Y is {C, D, A}). If A and C have a race, then SDNRacer was not reporting this as a violation of the update isolation property, because it sees that both A and C are part of the same version.
+
+After this correction the number of updates (Column Updates-num in Table 2) changed in 8 rows out of 29 in Table 2. Similarly, the number of update isolation violations changed in 3 rows out of 29 in Table 2. This issue made SDNRacer counts less race update isolation violations in the LoadBalancer and POX EEL traces. In LoadBalancer Single4-Topology, the number of isolated updates property violations increased from 97 to 1114 and in LoadBalancer BinTree Topology the number increased from 161 to 464. While this increase seems big, it doesn't affect the overall conclusions of our paper. We examined the violations and found most of the violations are identical and due one bug in Floodlight code (that we reported as Violation#1 in the paper).
