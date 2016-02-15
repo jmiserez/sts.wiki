@@ -55,7 +55,7 @@ After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), SDNRacer 
 - Figure 5: Report5 the effectiveness HB time rule. This figure saved at  ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig5_time_cdf.pdf``
 - Figure 6: Report the runtime SDNRacer takes to analyze traces: ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig5_time_cdf.pdf``. Note: because benchmarking is a specific to the machine, we included the benchmark results from the specific machine we used at ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/benchmark_data/`` and this is what is plotted. Also, note our results are faster than the paper (we will update the camera ready) since we did some optimization in our code (primarily serialization/deserialization and memory management). If the reviewer is interested in running the benchmark code locally they can invoke the following (it will take few hours) ``cd /home/sdnracer/Desktop/sdnracer/sdnracer-traces/; benchmark.sh``
  
-Additionally in the paper we discoverd two update isolation violations. These results can be reproduced as follow:
+Additionally in the paper we discoverd two update isolation violations. These results can be reproduced as follows:
  
  - *Violation 1*  In Floodlight
  This violation can be reproduced using:
