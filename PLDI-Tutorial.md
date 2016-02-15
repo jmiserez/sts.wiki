@@ -235,7 +235,8 @@ cd ~/Desktop/sdnracer/sts
 ./simulator.py -L logging.cfg -c config/pldi_pox_angler_l2_multi_forwarding.py
 ```
 
-It is possible that an error message is printed after the last round/step (default: 200 steps/rounds) has completed. This is normal, and occurs as the controller may be killed/shutdown abruptly after trace generation finishes.
+Error messages at the very start related to git (`fatal: Not a git repository`) can be safely ignored and are not essential to generating new traces:
+Similarly, error messages may be printed after the last round of trace generation finishes (default: 200 rounds), this is normal and occurs due to the controller being killed by STS.
 
 The newly generated trace will be written to a subfolder within the `~/Desktop/sdnracer/sts/plditraces` directory. Here, the trace will be stored in the following directory:
 
@@ -268,7 +269,7 @@ cd ~/Desktop/sdnracer/sts
 ./simulator.py -L logging.cfg -c config/pldi_onos.py
 ```
 
-An error message may be printed after the last round of trace generation finishes, this is normal. You may close the the second (ONOS) terminal now, and invoke SDNRacer to analyze the trace:
+Again, an error message may be printed after the last round of trace generation finishes, this is normal. You may close the the second (ONOS) terminal now, and invoke SDNRacer to analyze the trace:
 
 ```
 ./sts/happensbefore/hb_graph.py plditraces/trace_onos_ifwdnoinstr-MeshTopology2-steps200/hb.json
@@ -276,7 +277,7 @@ An error message may be printed after the last round of trace generation finishe
 
 #### Modifying configuration files
 
-The provided configuration files may be easily modified, please see the comments within the files themselves on how to do this. E.g. the network topology or the length (steps) of the generated trace may be changed by commenting in/out blocks of code.
+The provided configuration files may be easily modified, please see the comments within the files themselves on how to do this. E.g. the network topology or the length of the generated trace may be changed by commenting in/out blocks of code. Th number of rounds may be adjusted by varying the `steps` parameter.
 
 The configuration files and parameters used to generate the results for the paper may be inspected, each trace directory contains the specific configuration (`orig_config.py`) used, e.g.:
 
