@@ -214,12 +214,21 @@ cd "$ONOS_ROOT"
 (sleep 30; onos-app localhost install! ../onos-app-samples/ifwd/target/onos-app-ifwd-1.2.0.oar) & export ONOS_APPS=drivers,openflow && ok clean
 ```
 
-Then, wait until the ifwd application is installed in ONOS. Once that succeeded, in the first terminal run STS with the ONOS configuration file:
+Wait until you see the following:
 ```
+onos> {"name":"org.onosproject.ifwd","id":30,"version":"1.2.0","description":"Reactive forwarding application using intent service (experimental)","origin":"ON.Lab","permissions":"[]","featuresRepo":"mvn:org.onosproject/onos-app-ifwd/1.2.0/xml/features","features":"[onos-app-ifwd]","state":"ACTIVE"}
+```
+
+This means that the ifwd application was loaded in ONOS. Now, in the first terminal run STS with the ONOS configuration file:
+```
+cd ~/Desktop/sdnracer/sts
 ./simulator.py -L logging.cfg -c config/pldi_onos.py
 ```
 
-**TODO**
+Now you may invoke SDNRacer to analyze the trace:
+```
+./sts/happensbefore/hb_graph.py plditraces/trace_onos_ifwdnoinstr-MeshTopology2-steps200/hb.json
+```
 
 ## How SDNRacer Works
 In this section briefly link the important aspects of the paper to our implementation.
