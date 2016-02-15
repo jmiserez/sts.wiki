@@ -228,19 +228,39 @@ In this trace, SDNRacer reports on update isolation violation. A visualization o
 
 ## Section 3: Generating new random traces
 
-Several configuration files are provided to ease the generation of new random traces. Four files are provided for experimentation:
+Several configuration files are provided to ease the generation of new random traces. Five files are provided for experimentation:
 
 ```
-~/Desktop/sdnracer/sts/config/pldi_floodlight_loadbalancer.py
 ~/Desktop/sdnracer/sts/config/pldi_pox_angler_l2_multi_forwarding.py
 ~/Desktop/sdnracer/sts/config/pldi_pox_eel_l2_multi_fixed_forwarding.py
 ~/Desktop/sdnracer/sts/config/pldi_pox_eel_l2_multi_forwarding.py
+~/Desktop/sdnracer/sts/config/pldi_floodlight_loadbalancer.py
+~/Desktop/sdnracer/sts/config/pldi_onos.py
 ```
-Each of these files provides configurations tested within the supplied VM, for different controllers and applications.  
+Each of these files provides configurations tested within the supplied VM, for several different controllers and applications.
 
-**TODO: how to use!**
+#### Generating new POX, POX EEL, Floodlight traces
 
-### Generating new ONOS traces
+Generating new traces can be done by running `simulator.py` as follows:
+
+```
+cd ~/Desktop/sdnracer/sts
+./simulator.py -L logging.cfg -c config/pldi_pox_angler_l2_multi_forwarding.py
+```
+
+The newly generated trace will be written to a subfolder within the `~/Desktop/sdnracer/sts/plditraces` directory. Here, the trace will be stored in the following directory:
+
+```
+~/Desktop/sdnracer/sts/plditraces/trace_pox_l2_multi-StarTopology2-steps200
+```
+
+This folder will contain the new trace file (`hb.json`) as well as a copy of the configuration file that was used to generate this specific trace (`orig_config.py`).
+
+#### Modifying configuration files
+
+**TODO**
+
+#### Generating new ONOS traces
 
 In a second terminal, run ONOS:
 
