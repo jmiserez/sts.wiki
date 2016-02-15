@@ -46,7 +46,7 @@ Doing the same manually is explained the next sections.
   - `03_generate_a_new_random_trace.sh` generates a new network trace using our instrumented version of STS and an instrumented controller. Explained in [Section 3](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#section-3-generating-new-random-traces).
 
 
-### Comparing the resutls
+### Comparing the results
 After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), all SDNRacer will analyze all the traces. ``02_reproduce_all_paper_results.sh`` invokes some additional scripts to gather the results from all the runs and present them in a nicer way.
 
 
@@ -58,20 +58,24 @@ After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), all SDNRa
 Additionally in the paper we discoverd two update isolation violations. These results can be reproduced as follow:
  
  - *Violation 1*  In Floodlight
- This vioalation can be reproduced using:
+ This violation can be reproduced using:
  
-     $ cd ~/Desktop/sdnracer/sts/
-     sdnracer@sdnracer-VirtualBox:~/Desktop/sdnracer/sts$ ./sts/happensbefore/hb_graph.py --data-dep ../sdnracer-traces/trace_floodlight_loadbalancer-StarTopology4-steps200/hb.json
+```
+cd ~/Desktop/sdnracer/sts/
+./sts/happensbefore/hb_graph.py --data-dep ../sdnracer-traces/trace_floodlight_loadbalancer-StarTopology4-steps200/hb.json
+```
 
 SDNRacer extract a subgraph of the HB relations that point directly to the violation (for ease of use). This subgraph can be visualized using: ``xdot ~/Desktop/sdnracer/sdnracer-traces/trace_floodlight_loadbalancer-StarTopology4-steps200/isolation_violation_100.dot ``. Looking the subgraph, you will notice that Floodlight is receiving two unordered ```PacketIn``` events for the same destination. However, Floodlight respond to the ``PacketIn`` events by issuing two different unordered writes (``FlowMod`` events) and each one of these writes send the packet to a different port (visualized as ``ofp_action_output(port=?)`` in the graph).
 
 - *Violation 2*  In POX, this case is explained in more details in [Section 2](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#update-isolation-property). This a quick way to reproduce it.
  
  This vioalation can be reproduced using:
- 
-      $ cd ~/Desktop/sdnracer/sts;
-      $ ./sts/happensbefore/hb_graph.py ~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json --data-dep
-      $ xdot ~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/isolation_violation_0.dot
+
+```
+cd ~/Desktop/sdnracer/sts
+./sts/happensbefore/hb_graph.py ~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json --data-dep
+xdot ~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/isolation_violation_0.dot
+```
  
 
 ## Section 2: Running SDN Racer:
@@ -94,9 +98,10 @@ For this example, we will run the Forwarding application on top of a simple netw
 We will invoked SDNRacer with it's default arguments,
 for more detailed documentation about SDNRacer parameters ``cd ~/Desktop/sdnracer/sts; ./sts/happensbefore/hb_graph.py -h``.
 
-    $ cd ~/Desktop/sdnracer/sts;
-    $ ./sts/happensbefore/hb_graph.py ~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json --data-dep
-
+```
+cd ~/Desktop/sdnracer/sts
+./sts/happensbefore/hb_graph.py ~/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/hb.json --data-dep
+```
 
 The output of this comnmand is as follows:
 
@@ -338,7 +343,7 @@ This section describes how the provided VM was set up.
 - Install the following packages on top of the fresh install:
 
 ```
-$ sudo apt-get install git build-essential python-dev ant openjdk-7-jdk python-docutils python-networkx xdot graphviz python-pygraphviz python-matplotlib python-scipy python-numpy gnuplot
+sudo apt-get install git build-essential python-dev ant openjdk-7-jdk python-docutils python-networkx xdot graphviz python-pygraphviz python-matplotlib python-scipy python-numpy gnuplot
 ```
 
 Dependencies due to:
