@@ -198,8 +198,25 @@ Several configuration files are provided to ease the generation of new random tr
 ~/Desktop/sdnracer/sts/config/pldi_pox_eel_l2_multi_fixed_forwarding.py
 ~/Desktop/sdnracer/sts/config/pldi_pox_eel_l2_multi_forwarding.py
 ```
-
 Each of these files provides configurations tested within the supplied VM, for different controllers and applications.  
+
+**TODO: how to use!**
+
+### Generating new ONOS traces
+
+In a second terminal, run ONOS:
+
+```
+export ONOS_ROOT=~/Desktop/sdnracer/onos/onos
+export KARAF_ROOT=~/Applications/apache-karaf-3.0.5
+export MAVEN=~/Applications/apache-maven-3.3.9 && source $ONOS_ROOT/tools/dev/bash_profile
+(sleep 30; onos-app localhost install! ../onos-app-samples/ifwd/target/onos-app-ifwd-1.2.0.oar) & export ONOS_APPS=drivers,openflow && ok clean
+```
+
+Then, in the first terminal immediately run STS with the ONOS configuration file:
+```
+./simulator.py -L logging.cfg -c config/pldi_
+```
 
 **TODO**
 
