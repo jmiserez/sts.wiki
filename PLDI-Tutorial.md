@@ -41,11 +41,6 @@ This artifact is divided into three primary sections. The first section is desig
   - ONOS App Samples: https://github.com/jmiserez/onos-app-samples (branch [hb](https://github.com/jmiserez/onos-app-samples/tree/hb))
   - Trace files: https://github.com/jmiserez/sdnracer-traces (branch [artifact](https://github.com/jmiserez/sdnracer-traces/tree/artifact))
 
-#### Components we did not include in the artifact
-
-- All graphs generated for each trace by SDNRacer, due to the large number of files. Graphs can still be generated for individual traces using the scripts provided (see below).
-- Scripts to generate new traces with an ONOS controller, due to the number of manual steps required for capturing new traces. However, the instrumented ONOS source as well as all traces generated using ONOS are provided and can be analyzed.
-
 
 ### Quick Start: Using the tool
 
@@ -54,9 +49,9 @@ Doing the same manually is explained the next section.
 
 - Setup the VM, user/pass is "sdnracer".
 - On the desktop of the VM, there are a number of howto scripts that explain different scenarios:
-  - `01_run_sdnracer_on_a_single_trace.sh` invokes SDNRacer to analyze one of the provided traces.
+  - `01_run_sdnracer_on_a_single_trace.sh` invokes SDNRacer to analyze one of the provided traces. Explained in [Section 2](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#invoking-sdnracer).
   - `02_reproduce_all_paper_results.sh` (takes about 2-3 hours to run!) reproduces the numbers from table 2 in the paper.
-  - `03_generate_a_new_random_trace.sh` generates a new network trace using our instrumented version of STS and an instrumented controller.
+  - `03_generate_a_new_random_trace.sh` generates a new network trace using our instrumented version of STS and an instrumented controller. Explained in [Section 3](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#section-3-generating-new-random-traces).
 
 
 ### Comparing the resutls
