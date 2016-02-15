@@ -54,9 +54,9 @@ Doing the same manually is explained the next section.
 
 - Setup the VM, user/pass is "sdnracer".
 - On the desktop of the VM, there are a number of howto scripts that explain different scenarios:
-  - `01_run_sdnracer_on_a_single_trace.sh` invokes SDNRacer to analyze one of the provided traces.
+  - `01_run_sdnracer_on_a_single_trace.sh` invokes SDNRacer to analyze one of the provided traces. Explained in [Section 2](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#invoking-sdnracer).
   - `02_reproduce_all_paper_results.sh` (takes about 2-3 hours to run!) reproduces the numbers from table 2 in the paper.
-  - `03_generate_a_new_random_trace.sh` generates a new network trace using our instrumented version of STS and an instrumented controller.
+  - `03_generate_a_new_random_trace.sh` generates a new network trace using our instrumented version of STS and an instrumented controller. Explained in [Section 3](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#section-3-generating-new-random-traces).
 
 
 ### Comparing the resutls
