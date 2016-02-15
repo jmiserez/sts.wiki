@@ -278,23 +278,6 @@ In order to check packet coherence property, SDNRacer need to extract the packet
 ### Checking Packet Coherence
 Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in ``hb_graph.py``.
 
-## Reproducing Paper Results
-
-A virtual machine is provided, with everything installed that is needed to reproduce the results. The VM is provided in OVF 2.0 format and can be downloaded from http://s3.miserez.org/sdnracer/sdnracer-pldi.ova. Importing the VM was tested with VirtualBox. Username and password are both "sdnracer" (without quotes).
-
-In order to simplify running SDNRacer on the 29 traces used in our paper, we wrote a simple script to run SDNRacer on all of them. This will take around 3 hours to complete.
-
-In the traces directory (``cd ~/Desktop/sdnracer/sdnracer-traces-artifact``) run ``./scripts/run_paper_results.sh --sts ../sts/`` to invoke all these scripts.
-The scripts will do the following:
-* Load the names of traces used in our excitements from ``scripts/traces.sh``
-* For each trace invoke SDNRacer with all the possible time delta values for the time HB relations, 0..10, and no time filter.
-* Then it will collect the results from all the runs for all the delta values for the Time-based HB edges and save it in ``data/races_table.csv``.
-* For simplicity, we extract the data for time-delta value =2 and save it in ``data/total_table.csv``. This file is Table 2 in our paper.
-* Plot the figures in the paper, saved in ``figures/*.pdf`` 
-
-### Reading the results
-
-The main results, reported in Table 2 in the paper, are saved to ``data/total_table.csv``. This file contains a little more details than presented in our paper. Particularly, is shows the exact number of covered races, while in the paper we just state the best case at the end of Section 8.2 (2.4% for ONOS forwarding application on Single- Topology). Also, it shows the false-positive packet coherence violations due to covered races. While this filter makes our results slightly better, but due space limitations and the marginal gain of this filter, we reported these as packet coherence violations.
 
 ### Custom installation if the provided VM image is not used
 This section describes how the provided VM was set up.
