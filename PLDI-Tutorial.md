@@ -68,8 +68,7 @@ After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), all SDNRa
 - Figure 5: Report5 the effectiveness HB time rule. This figure saved at  ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig5_time_cdf.pdf``
 - Figure 6: Report the runtime SDNRacer takes to analyze traces: ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/figures/fig5_time_cdf.pdf``. Note: because benchmarking is a specific to the machine, we included the benchmark results from the specific machine we used at ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/benchmark_data/`` and this is what is plotted. Also, note our results are faster than the paper (we will update the camera ready) since we did some optimization in our code (primarily serialization/deserialization and memory management). If the reviewer is interested in running the benchmark code locally they can invoke the following (it will take few hours) ``cd /home/sdnracer/Desktop/sdnracer/sdnracer-traces/; benchmark.sh``
  
- 
- Additionally in the paper we discoverd two update isolation violations. These results can be reproduced as follow:
+Additionally in the paper we discoverd two update isolation violations. These results can be reproduced as follow:
  
  - *Violation 1*  In Floodlight
  This vioalation can be reproduced using:
@@ -227,7 +226,7 @@ In this section, we walk through how a developer will exam the races and the pro
 In this trace, SDNRacer reports on update isolation violation. A visualization of this violation is reported at ``isolation_violation_0.dot``. If the developer examines the graph in the file, he/she will quickly observe that the race is between a reactive version, to LLDP packet, and proactive version, to install rules to ask switches to send LLDP packets to the controller.  This bug is reported as "Violation#2" in our paper.
 
 
-## Generating new random traces
+## Section 3: Generating new random traces
 
 Several configuration files are provided to ease the generation of new random traces. Four files are provided for experimentation:
 
@@ -271,9 +270,9 @@ You may close the the second (ONOS) terminal now, and invoke SDNRacer to analyze
 ./sts/happensbefore/hb_graph.py plditraces/trace_onos_ifwdnoinstr-MeshTopology2-steps200/hb.json
 ```
 
-## How SDNRacer Works
-In this section briefly link the important aspects of the paper to our implementation.
+## Extract Section A: How SDNRacer Works
 
+In this section briefly link the important aspects of the paper to our implementation.
 
 ### How is the HB model is loaded
 Each line in ``hb.json`` ccontains an event captured while running STS.
@@ -299,6 +298,11 @@ In order to check packet coherence property, SDNRacer need to extract the packet
 ### Checking Packet Coherence
 Packet Coherence property is implemented in ``find_per_packet_inconsistent`` in ``hb_graph.py``.
 
+
+
+## Extra Section B: Custom installation of SDNRacer
+
+This section provides details about how to install SDNRacer in a new VM.
 
 ### Custom installation if the provided VM image is not used
 This section describes how the provided VM was set up.
