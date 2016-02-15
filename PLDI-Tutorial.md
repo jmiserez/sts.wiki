@@ -8,7 +8,25 @@ Downloads: the [artifact VM](http://people.ee.ethz.ch/~eahmed/pldi/sdnracer-vm.o
 Note: The tool is now called SDNRacer.
 ___
 
-## Artifact contents
+# SDNRacer
+
+In only few years, Software-Defined Networking (SDN) has managed to impose itself as the new way to design and operate computer networks. While the premises of SDN are simple, realizing this vision relies on the ability of developers to build highly sophisticated and reliable SDN control software operating on top of a network: a highly asynchronous and distributed environment. Building such highly asynchronous programs is known to be a very difficult problem due to inadvertently introducing harmful errors. In particular, concurrency violations are an important source of bugs in SDNs, often leading to policy or invariant violations such as blackholes, forwarding loops or non-deterministic forwarding.
+
+We present SDNRacer, the first comprehensive dynamic and controller-agnostic concurrency analyzer for production-grade SDNs aimed to discover concurrency violation that are notoriously difficult to avoid, detect and debug. SDNRacer checks for a variety of errors including: (high-level) data races, per-packet consistency, and update consistency. In this tutorial we provide an overview of concurrency errors that can arise in SDNs and how to use the SDNRacer tool to detect them. The tutorial is organized as follows:
+
+* SDN concurrency overview
+* Step-by-step guide to running SDNRacer
+* How SDNRacer works
+* SDNRacer implementation details
+
+Further, we provide all the necessary information required to replicate the results and experiments that analyze 5 different SDN applications as presented in El-Hassany et al. []
+
+
+This artifact is divided into three primary sections. The first section is designed to be a quick howto to reproduce the results in our paper. We also provide an overview of the contents of the artifact. In the second part, we offer more detailed instructions on how to run SDNRacer on a particular network trace. Lastly, we show how to use the instrumented version of STS and different controllers to produce new network traces.
+
+## Section 1: Artifact and Reproducing the results
+
+### Artifact contents
 
 - A VM in OVA 2.0 format, suitable for use with VirtualBox. Username/password are both "sdnracer". Information on how the VM was setup is provided at the end of this document.
 - STS/SDNRacer (`hb_graph.py`).
@@ -23,35 +41,26 @@ ___
   - ONOS App Samples: https://github.com/jmiserez/onos-app-samples (branch [hb](https://github.com/jmiserez/onos-app-samples/tree/hb))
   - Trace files: https://github.com/jmiserez/sdnracer-traces (branch [artifact](https://github.com/jmiserez/sdnracer-traces/tree/artifact))
 
-## Components we did not include in the artifact
+#### Components we did not include in the artifact
 
 - All graphs generated for each trace by SDNRacer, due to the large number of files. Graphs can still be generated for individual traces using the scripts provided (see below).
 - Scripts to generate new traces with an ONOS controller, due to the number of manual steps required for capturing new traces. However, the instrumented ONOS source as well as all traces generated using ONOS are provided and can be analyzed.
 
-___
 
-## Quick Start: Using the tool
+### Quick Start: Using the tool
+
+To help automate the process, we provided three scripts to reproduce our expirements in quick way.
+Doing the same manually is explained the next section.
 
 - Setup the VM, user/pass is "sdnracer".
 - On the desktop of the VM, there are a number of howto scripts that explain different scenarios:
   - `01_run_sdnracer_on_a_single_trace.sh` invokes SDNRacer to analyze one of the provided traces.
-  - `02_reproduce_all_paper_results.sh` reproduces the numbers from table 2 in the paper.
+  - `02_reproduce_all_paper_results.sh` (takes about 2-3 hours to run!) reproduces the numbers from table 2 in the paper.
   - `03_generate_a_new_random_trace.sh` generates a new network trace using our instrumented version of STS and an instrumented controller.
 
-# SDNRacer
 
-In only few years, Software-Defined Networking (SDN) has managed to impose itself as the new way to design and operate computer networks. While the premises of SDN are simple, realizing this vision relies on the ability of developers to build highly sophisticated and reliable SDN control software operating on top of a network: a highly asynchronous and distributed environment. Building such highly asynchronous programs is known to be a very difficult problem due to inadvertently introducing harmful errors. In particular, concurrency violations are an important source of bugs in SDNs, often leading to policy or invariant violations such as blackholes, forwarding loops or non-deterministic forwarding.
 
-We present SDNRacer, the first comprehensive dynamic and controller-agnostic concurrency analyzer for production-grade SDNs aimed to discover concurrency violation that are notoriously difficult to avoid, detect and debug. SDNRacer checks for a variety of errors including: (high-level) data races, per-packet consistency, and update consistency. In this tutorial we provide an overview of concurrency errors that can arise in SDNs and how to use the SDNRacer tool to detect them. The tutorial is organized as follows:
-
-* SDN concurrency overview
-* Step-by-step guide to running SDNRacer
-* How SDNRacer works
-* SDNRacer implementation details
-
-Further, we provide all the necessary information required to replicate the results and experiments that analyze 5 different SDN applications as presented in El-Hassany et al. []
-
-## Running SDN Racer:
+## Section 2: Running SDN Racer:
 
 In this section will walk through the process of using SDNRacer to analyze a trace produced by the modified version of STS. We start with a brief overview of the application we used to demonstrate SDNRacer capabilities, and then we show how to run SDNRacer to analyze the trace produced by this application, and we give an overview of the output produced by SDNRacer. Finally, we show how the controller developer will use this analysis to fix consistency related bugs.
 
