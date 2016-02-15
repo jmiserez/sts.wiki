@@ -73,7 +73,7 @@ xdot ~/Desktop/sdnracer/sdnracer-traces/trace_floodlight_loadbalancer-StarTopolo
 
 Looking the subgraph, you will notice that Floodlight is receiving two unordered ```PacketIn``` events for the same destination. However, Floodlight responds to the ``PacketIn`` events by issuing two different unordered writes (``FlowMod`` events) and each one of these writes send the packet to a different port (visualized as ``ofp_action_output(port=?)`` in the graph).
 
-- *Violation 2*  In POX, this case is explained in more details in [Section 2](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#update-isolation-property). This a quick way to reproduce it.
+- *Violation 2*  In POX, this case is explained in more detail in [Section 2](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#update-isolation-property). This a quick way to reproduce it.
  
 This violation can be reproduced using:
 
