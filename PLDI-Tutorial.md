@@ -94,7 +94,7 @@ SDNRacer extract a subgraph of the HB relations that point directly to the viola
 In this section will walk through the process of using SDNRacer to analyze a trace produced by the modified version of STS. We start with a brief overview of the application we used to demonstrate SDNRacer capabilities, and then we show how to run SDNRacer to analyze the trace produced by this application, and we give an overview of the output produced by SDNRacer. Finally, we show how the controller developer will use this analysis to fix consistency related bugs.
 
 
-We picked the POX EEL forwarding application,
+We picked the [POX EEL](https://github.com/noxrepo/pox/blob/eel/pox/forwarding/l2_multi.py) forwarding application,
 `trace_pox_eel_l2_multi-MeshTopology2-steps200` ,  as our showcase example. This particular trace is shown in Table 2 in the paper under "Forwarding -> Linear -> POX EEL".  The same procedure can be used to analyze any other network trace.
 
 
