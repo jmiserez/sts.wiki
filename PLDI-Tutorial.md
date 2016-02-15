@@ -37,17 +37,17 @@ This artifact is divided into three primary sections. The [first section](https:
 ### Quick Start: Using the tool
 
 To help automate the process, we provided three scripts to reproduce our expirements in quick way.
-Doing the same manually is explained the next section.
+Doing the same manually is explained the next sections.
 
 - Setup the VM, user/pass is "sdnracer".
 - On the desktop of the VM, there are a number of howto scripts that explain different scenarios:
   - `01_run_sdnracer_on_a_single_trace.sh` invokes SDNRacer to analyze one of the provided traces. Explained in [Section 2](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#invoking-sdnracer).
-  - `02_reproduce_all_paper_results.sh` (takes about 2-3 hours to run!) reproduces the numbers from table 2 in the paper.
+  - `02_reproduce_all_paper_results.sh` (takes about 2-3 hours to run, coffee break) reproduces the numbers from table 2 in the paper.
   - `03_generate_a_new_random_trace.sh` generates a new network trace using our instrumented version of STS and an instrumented controller. Explained in [Section 3](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#section-3-generating-new-random-traces).
 
 
 ### Comparing the results
-After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), all SDNRacer will analyze all the traces. ``02_reproduce_all_paper_results.sh`` invokes some additional scripts to gather the results from all the runs and present them in a nicer way.
+After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), SDNRacer will analyze all the traces. ``02_reproduce_all_paper_results.sh`` invokes some additional scripts to gather the results from all the runs and present them in a nicer way.
 
 
 - Table 2: The main results, reported in Table 2 in the paper, are saved to ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/data/total_table.csv``. This file contains a little more details than presented in our paper. Particularly, is shows the exact number of covered races, while in the paper we just state the best case at the end of Section 8.2 (2.4% for ONOS forwarding application on Single-Topology). Note the numbers changed in 3 cases out of the 29 cases for update isolation property and 8 cases out of the 29 cases for number of updates. This is explained in [Appendix C](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#appendix-c-explaining-number-changes-in-table-2).
@@ -439,4 +439,4 @@ $MAVEN/bin/mvn clean install -nsu -DskipIT -DskipTests -Dcheckstyle.skip=true
 
 In our code, we corrected an issue in the function that counts Reactive Updates (reactive updates are explained in Section 6.1 of the paper). SDNRacer was grouping events into multiple updates. For instance, if we have network update X with write events {A, B} and network update Y with events {C, D}, then SDNRacer was wrongly adding event A to Y (then Y is {C, D, A}). If A and C have a race, then SDNRacer was not reporting this as a violation of the update isolation property, because it sees that both A and C are part of the same version.
 
-After this correction the number of updates (Column Updates-num in Table 2) changed in 8 rows out of 29 in Table 2. Similarly, the number of update isolation violations changed in 3 rows out of 29 in Table 2. This issue made SDNRacer counts less race update isolation violations in the LoadBalancer and POX EEL traces. In LoadBalancer Single4-Topology, the number of isolated updates property violations increased from 97 to 1114 and in LoadBalancer BinTree Topology the number increased from 161 to 464. While this increase seems big, it doesn't affect the overall conclusions of our paper. We examined the violations and found most of the violations are identical and due one bug in Floodlight code (that we reported as Violation#1 in the paper). Also, note this just changes the number of reported isolation violations, however SDNRacer discovered the same underlying bugs in Floodlight LoadBalancer and POX EEL that caused these violations.
+After this correction the number of updates (Column Updates-num in Table 2) changed in 8 rows out of 29 in Table 2. Similarly, the number of update isolation violations changed in 3 rows out of 29 in Table 2. This issue made SDNRacer counts less race update isolation violations in the LoadBalancer and POX EEL traces. In LoadBalancer Single4-Topology, the number of isolated updates property violations increased from 97 to 1114 and in LoadBalancer BinTree Topology the number increased from 161 to 464. While this increase seems big, it doesn't affect the overall conclusions of our paper. We examined the violations and found most of the violations are identical and due one bug in Floodlight code (that we reported as Violation#1 in the paper). Also, note this only changes the number of reported isolation violations, however SDNRacer discovered the same underlying bugs in Floodlight LoadBalancer and POX EEL that caused these violations.
