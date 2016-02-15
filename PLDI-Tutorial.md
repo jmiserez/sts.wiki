@@ -253,7 +253,13 @@ This folder will contain the new trace file (`hb.json`) as well as a copy of the
 
 #### Modifying configuration files
 
-**TODO**
+The provided configuration files may be easily modified, please see the comments within the files themselves on how to do this. E.g. the network topology or the length (steps) of the generated trace may be changed. Note that the name of the output folder may depend on the parameters specified in the configuration.
+
+The configuration files and parameters used to generate the results for the paper may be inspected, each trace directory contains the specific configuration (`orig_config.py`) used, e.g.:
+
+```
+~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200/orig_config.py
+```
 
 #### Generating new ONOS traces
 
