@@ -100,7 +100,8 @@ POX is shipped with an implementation of the Forwarding application, called ``l2
 
 For this example, we will run the Forwarding application on top of a simple network topology with two switches and two hosts. This particular trace is located at
 
-``` ~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200
+```
+~/Desktop/sdnracer/sdnracer-traces/trace_pox_eel_l2_multi-MeshTopology2-steps200
 ```
 
 The trace folder should contain a file called ``hb.json``. This file captures the events in the traces and the HB relations among them.
