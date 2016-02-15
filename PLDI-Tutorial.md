@@ -42,12 +42,12 @@ Doing the same manually is explained the next sections.
 - Setup the VM, user/pass is "sdnracer".
 - On the desktop of the VM, there are a number of howto scripts that explain different scenarios:
   - `01_run_sdnracer_on_a_single_trace.sh` invokes SDNRacer to analyze one of the provided traces. Explained in [Section 2](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#invoking-sdnracer).
-  - `02_reproduce_all_paper_results.sh` (takes about 2-3 hours to run!) reproduces the numbers from table 2 in the paper.
+  - `02_reproduce_all_paper_results.sh` (takes about 2-3 hours to run, coffee break) reproduces the numbers from table 2 in the paper.
   - `03_generate_a_new_random_trace.sh` generates a new network trace using our instrumented version of STS and an instrumented controller. Explained in [Section 3](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#section-3-generating-new-random-traces).
 
 
 ### Comparing the results
-After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), all SDNRacer will analyze all the traces. ``02_reproduce_all_paper_results.sh`` invokes some additional scripts to gather the results from all the runs and present them in a nicer way.
+After running ``02_reproduce_all_paper_results.sh`` (takes 2-3 hours), SDNRacer will analyze all the traces. ``02_reproduce_all_paper_results.sh`` invokes some additional scripts to gather the results from all the runs and present them in a nicer way.
 
 
 - Table 2: The main results, reported in Table 2 in the paper, are saved to ``/home/sdnracer/Desktop/sdnracer/sdnracer-traces/data/total_table.csv``. This file contains a little more details than presented in our paper. Particularly, is shows the exact number of covered races, while in the paper we just state the best case at the end of Section 8.2 (2.4% for ONOS forwarding application on Single-Topology). Note the numbers changed in 3 cases out of the 29 cases for update isolation property and 8 cases out of the 29 cases for number of updates. This is explained in [Appendix C](https://github.com/jmiserez/sts/wiki/PLDI-Tutorial#appendix-c-explaining-number-changes-in-table-2).
