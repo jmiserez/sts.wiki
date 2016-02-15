@@ -263,6 +263,8 @@ cd ~/Desktop/sdnracer/sts
 ./simulator.py -L logging.cfg -c config/pldi_onos.py
 ```
 
+ONOS writes it's output to `~/Applications/apache-karaf-3.0.5/data/log/karaf.log`, STS reads this as it is written.
+
 You may close the the second (ONOS) terminal now, and invoke SDNRacer to analyze the trace:
 ```
 ./sts/happensbefore/hb_graph.py plditraces/trace_onos_ifwdnoinstr-MeshTopology2-steps200/hb.json
@@ -350,11 +352,60 @@ git submodule update --init --recursive
 ./tools/install_hassel_python.sh
 ```
 
-Floodlight:
+POX EEL controller:
+```
+cd ~
+git clone https://github.com/jmiserez/pox.git
+cd pox
+git checkout eel-hb
+```
+
+Floodlight controller:
 ```
 cd ~
 git clone https://github.com/jmiserez/floodlight.git
 cd floodlight
 git checkout hb
 ant
+```
+
+ONOS prequisites (follows [this](https://wiki.onosproject.org/display/ONOS/Installing+and+Running+ONOS#InstallingandRunningONOS-Installation-Java,Maven,andKaraf) guide):
+```
+cd ~
+mkdir Downloads Applications
+cd Downloads
+wget http://archive.apache.org/dist/karaf/3.0.5/apache-karaf-3.0.5.tar.gz
+wget http://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+tar -zxvf apache-karaf-3.0.5.tar.gz -C ../Applications/
+tar -zxvf apache-maven-3.3.9-bin.tar.gz -C ../Applications/
+sudo apt-get install software-properties-common -y
+sudo add-apt-repository ppa:webupd8team/java -y
+sudo apt-get update
+sudo apt-get install oracle-java8-installer oracle-java8-set-default -y
+# accept license terms
+sudo update-alternatives --config java
+# verify that Java 8 is selected
+# logout, login
+```
+
+ONOS:
+```
+cd ~
+git clone https://github.com/jmiserez/onos.git
+cd onos
+git checkout hb
+cd ~
+git clone https://github.com/jmiserez/onos-app-samples.git
+cd onos-app-samples
+git checkout hb
+cd ~
+export ONOS_ROOT=~/Desktop/sdnracer/onos
+export KARAF_ROOT=~/Applications/apache-karaf-3.0.5
+export MAVEN=~/Applications/apache-maven-3.3.9 && source $ONOS_ROOT/tools/dev/bash_profile
+# note that the above will rebind certain aliases, you might want to use a separate terminal
+cd onos
+$MAVEN/bin/mvn clean install -nsu -DskipIT -DskipTests -Dcheckstyle.skip=true
+cd ~
+cd onos-app-samples
+$MAVEN/bin/mvn clean install -nsu -DskipIT -DskipTests -Dcheckstyle.skip=true
 ```
